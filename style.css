@@ -1440,3 +1440,48 @@ input:focus-visible {
         min-height: 110px;
     }
 }
+
+
+/* COMBINED PROGRAMME LABELS */
+
+.programme-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.programme-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    margin: 0;
+    border-radius: 10px;
+    background: var(--primary-light, #fff0f3);
+    color: var(--primary);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* FULLY BOOKED SCREEN */
+
+.fully-booked-screen {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.fully-booked-screen h2 {
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.fully-booked-screen .intro-text {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+}
+
+.fully-booked-screen .availability-note {
+    margin-bottom: 28px;
+}
