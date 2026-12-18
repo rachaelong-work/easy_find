@@ -630,7 +630,7 @@ function showStrengthAvailabilityCheck() {
 
         UI.renderFullyBooked(
 
-            `${programmeName} at ${locationName}`,
+           programmeName + " at " + locationName,
 
             {
 
