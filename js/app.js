@@ -1,4 +1,4 @@
-```javascript
+
 /* =========================================================
    ACTIVE SG EASYFIND
    APPLICATION CONTROLLER
@@ -741,4 +741,4 @@ function showStrengthAvailabilityCheck() {
 
 
 })();
-```
+
