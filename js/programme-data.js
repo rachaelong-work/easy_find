@@ -59,18 +59,18 @@ window.EasyFindData = (() => {
             keywords: "perform 2 assessment"
         },
 
-        STRENGTH_CLASSES: {
-            id: "STRENGTH_CLASSES",
-            title: "Strength Training Classes",
-            programmes: [
-                "STRENGTH 1",
-                "STRENGTH 2",
-                "Foundation Strength"
-            ],
-            description:
-                "Build muscle and improve your strength through structured group exercise classes.",
-            keywords: "strength"
-        },
+      
+STRENGTH_CLASSES: {
+    id: "STRENGTH_CLASSES",
+    title: "Strength Training Classes",
+    programmes: [
+        "STRENGTH 1",
+        "STRENGTH 2: FOUNDATION STRENGTH"
+    ],
+    description:
+        "Build muscle and improve your strength through structured group exercise classes.",
+    keywords: "strength"
+},
 
         PERFORM_CLASSES: {
             id: "PERFORM_CLASSES",
