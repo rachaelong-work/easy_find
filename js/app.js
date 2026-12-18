@@ -453,14 +453,13 @@
 
         // Render the manual confirmation screen.
 
-        UI.renderChoiceScreen(
-
-            "Check programme availability",
-
-            `Please check the ActiveSG listings for ${location.name}. Are either of the recommended strength programmes available?`,
-
-            [
-
+         UI.renderChoiceScreen(
+         
+             "Check programme availability",
+         
+             `Please check the ActiveSG listings for ${location.name}. Are either of the recommended strength programmes available?`,
+         
+             [
                 {
 
                     id: "available",
