@@ -1,165 +1,111 @@
 
-'use strict';
+/* =========================================================
+   EASYFIND - PROGRAMME DATA
+========================================================= */
 
-/* ==========================================
-   ACTIVE SG EASYFIND
-   PROGRAMME DATA
-========================================== */
-
-(function () {
-
-    const BASE_URL = 'https://activesg.gov.sg/programmes';
-
-    const ACTIVITY_ID = 'QUgkH9BeTmgcWHQAWzm56';
-
-    const POSTAL_CODE = '469662';
-
-
-    /* ======================================
-       1. AVAILABLE LOCATIONS
-    ====================================== */
-
+window.EasyFindData = (() => {
     const LOCATIONS = [
-
         {
-            id: 'bedok',
-            name: 'Heartbeat@Bedok',
-            address: '11 Bedok North Street 1'
+            id: "HBB",
+            name: "Heartbeat@Bedok",
+            address: "11 Bedok North Street 1"
         },
-
         {
-            id: 'tampines',
-            name: 'Our Tampines Hub',
-            address: '1 Tampines Walk'
+            id: "OTH",
+            name: "Our Tampines Hub",
+            address: "1 Tampines Walk"
         }
-
     ];
 
-
-    /* ======================================
-       2. PROGRAMME CATEGORIES
-    ====================================== */
-
-    const CATEGORIES = [
-
-        {
-            id: 'calm',
-
-            name: 'Senior-friendly exercise',
-
+    const RECOMMENDATIONS = {
+        CALM: {
+            id: "CALM",
+            title: "CALM",
+            programmes: ["CALM 1", "CALM 2"],
             description:
-                'CALM 1 and CALM 2',
-
-            keywords: [
-                'calm'
-            ],
-
-            icon: '🌿'
+                "Explore gentle exercise programmes designed for seniors.",
+            keywords: ["calm"],
+            searchKeywords: "calm"
         },
 
-        {
-            id: 'strength',
-
-            name: 'Build my strength',
-
+        BODY_COMPOSITION: {
+            id: "BODY_COMPOSITION",
+            title: "Body Composition Assessment",
+            programmes: ["Body Composition Assessment"],
             description:
-                'STRENGTH 1.0 and 2.0 workouts',
-
-            keywords: [
-                'strength'
-            ],
-
-            icon: '💪'
+                "Understand your body composition and establish a baseline.",
+            keywords: ["body composition"],
+            searchKeywords: "body composition"
         },
 
-        {
-            id: 'perform',
-
-            name: 'High-intensity workout',
-
+        STRENGTH: {
+            id: "STRENGTH",
+            title: "STRENGTH",
+            programmes: ["STRENGTH 1.0", "STRENGTH 2.0"],
             description:
-                'PERFORM 1.0 and 2.0 workouts',
-
-            keywords: [
-                'perform'
-            ],
-
-            icon: '🏃'
+                "Build muscle, develop strength and improve your physical fitness.",
+            keywords: ["strength"],
+            searchKeywords: "strength"
         },
 
-        {
-            id: 'manage',
-
-            name: 'Manage my health condition',
-
+        PERFORM: {
+            id: "PERFORM",
+            title: "PERFORM",
+            programmes: ["PERFORM 1.0", "PERFORM 2.0"],
             description:
-                'High 3, post-knee rehabilitation and other MANAGE programmes',
-
-            keywords: [
-                'manage'
-            ],
-
-            icon: '❤️'
-        },
-
-        {
-            id: 'assess',
-
-            name: 'Understand my body better',
-
-            description:
-                'Body Composition and Assessment & Check-in',
-
-            keywords: [
-                'body composition',
-                'assessment',
-                'check-in'
-            ],
-
-            icon: '📊'
+                "Explore high-intensity interval training and challenging workouts.",
+            keywords: ["perform"],
+            searchKeywords: "perform"
         }
-
-    ];
-
-
-    /* ======================================
-       3. APPLICATION CONFIGURATION
-    ====================================== */
-
-    const CONFIG = {
-
-        BASE_URL,
-
-        ACTIVITY_ID,
-
-        POSTAL_CODE,
-
-        // Leave blank until an approved public
-        // programme JSON endpoint is available.
-
-        DATA_ENDPOINT: '',
-
-        // Live data must have been checked recently.
-
-        MAX_DATA_AGE_MS: 60000,
-
-        TIME_ZONE: 'Asia/Singapore'
-
     };
 
+    const QUESTIONS = [
+        {
+            id: "senior",
+            question: "Are you a senior?",
+            description:
+                "We can recommend programmes that support your fitness journey.",
+            yesRecommendation: "CALM",
+            noRecommendation: null
+        },
+        {
+            id: "body",
+            question: "Would you like to learn more about your body?",
+            description:
+                "Discover your body composition and understand your health baseline.",
+            yesRecommendation: "BODY_COMPOSITION",
+            noRecommendation: null
+        },
+        {
+            id: "strength",
+            question: "Would you like to build muscle and improve your strength?",
+            description:
+                "Develop your strength through structured exercise programmes.",
+            yesRecommendation: "STRENGTH",
+            noRecommendation: null
+        },
+        {
+            id: "hiit",
+            question: "Would you like to try high-intensity interval training?",
+            description:
+                "Explore more challenging workouts to push your fitness.",
+            yesRecommendation: "PERFORM",
+            noRecommendation: null
+        }
+    ];
 
-    /* ======================================
-       4. EXPORT DATA
-    ====================================== */
+    const CONFIG = {
+        DATA_ENDPOINT: "",
+        MAX_DATA_AGE_SECONDS: 60,
+        TIME_ZONE: "Asia/Singapore",
+        POSTAL_CODE: "469662",
+        ACTIVESG_BASE_URL: "https://activesg.gov.sg/programmes"
+    };
 
-    window.EasyFindData = Object.freeze({
-
-        CONFIG,
-
+    return {
         LOCATIONS,
-
-        CATEGORIES
-
-    });
-
+        RECOMMENDATIONS,
+        QUESTIONS,
+        CONFIG
+    };
 })();
