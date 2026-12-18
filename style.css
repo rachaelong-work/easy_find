@@ -1192,3 +1192,126 @@ input:focus-visible {
     background: var(--primary-light);
     border-color: var(--primary);
 }
+
+
+/* =========================================================
+   QUESTIONNAIRE AND RECOMMENDATION STYLES
+========================================================= */
+
+.progress-text,
+.eyebrow {
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    margin: 18px 0 30px;
+    overflow: hidden;
+    background: #eee;
+    border-radius: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.question-description,
+.intro-text {
+    color: var(--text-secondary, #666);
+    line-height: 1.7;
+}
+
+.answer-buttons {
+    display: flex;
+    gap: 14px;
+    margin: 30px 0 20px;
+}
+
+.answer-buttons button {
+    flex: 1;
+}
+
+.choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px;
+    margin: 10px 0;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 12px;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.choice-card.selected {
+    border: 2px solid var(--primary);
+    background: var(--primary-light, #fff3f3);
+}
+
+.recommendation-card {
+    padding: 26px;
+    margin: 25px 0;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 16px;
+    background: white;
+}
+
+.recommendation-label {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.recommendation-card h3 {
+    margin: 14px 0;
+    color: var(--primary);
+    font-size: 1.7rem;
+}
+
+.programme-options {
+    font-weight: 700;
+}
+
+.venue-label {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #666);
+}
+
+.availability-note {
+    margin: 20px 0;
+    color: var(--text-secondary, #666);
+    line-height: 1.6;
+}
+
+.text-button {
+    display: block;
+    margin: 18px auto;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .answer-buttons {
+        flex-direction: column;
+    }
+
+    .recommendation-card {
+        padding: 20px;
+    }
+}
+
