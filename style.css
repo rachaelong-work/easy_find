@@ -1315,3 +1315,51 @@ input:focus-visible {
     }
 }
 
+
+/* BODY ASSESSMENT FOLLOW-UP OPTIONS */
+
+.follow-up-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.follow-up-card {
+    position: relative;
+    padding: 22px;
+    min-height: 110px;
+    gap: 10px;
+    transition: border-color 0.2s ease,
+                background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.follow-up-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-light, #fff3f3);
+    transform: translateY(-2px);
+}
+
+.follow-up-card strong {
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.follow-up-card span {
+    line-height: 1.5;
+}
+
+.follow-up-card .choice-arrow {
+    margin-top: 5px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+@media (min-width: 700px) {
+    .follow-up-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
