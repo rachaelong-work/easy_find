@@ -609,23 +609,50 @@
         );
 
 
-        const input = append(
+       // Search input container
+const searchInputGroup = append(
+    searchSection,
+    'div',
+    undefined,
+    'search-input-group'
+);
 
-            searchSection,
 
-            'input'
+// Class name input
+const input = append(
+    searchInputGroup,
+    'input'
+);
 
-        );
+input.type = 'text';
+input.id = 'class-search';
+input.placeholder = 'e.g. CALM 1, STRENGTH 1.0';
+input.value = state.term;
 
 
-        input.type = 'search';
+// Backspace / clear button
+const clearButton = createButton(
+    '⌫',
+    () => {
+        input.value = '';
 
-        input.id = 'class-search';
+        actions.updateTerm('');
 
-        input.placeholder = 'e.g. CALM 1, STRENGTH 1.0';
+        searchButton.disabled = true;
 
-        input.value = state.term;
+        hint.textContent = '';
 
+        input.focus();
+    },
+    'clear-search-button'
+);
+
+clearButton.setAttribute(
+    'aria-label',
+    'Clear search'
+);
+
+searchInputGroup.appendChild(clearButton);
 
         label.htmlFor = input.id;
 
