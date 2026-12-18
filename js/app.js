@@ -240,6 +240,27 @@
 
     }
 
+   
+// Display fully booked screen when availability has
+// been checked and no matching bookable classes exist.
+function showFullyBooked(programmeName) {
+
+    state.currentStep = "fullyBooked";
+
+    UI.renderFullyBooked(programmeName, {
+        openSearch: () => {
+            window.open(
+                Data.CONFIG.ACTIVESG_BASE_URL,
+                "_blank",
+                "noopener,noreferrer"
+            );
+        },
+
+        restart
+    });
+
+}
+
     // Fallback screen
     function showNoRecommendation() {
 
