@@ -1,397 +1,95 @@
 
-'use strict';
+/* =========================================================
+   EASYFIND - PROGRAMME MATCHER
+   Determines the highest-priority recommendation.
+========================================================= */
 
-/* ==========================================
-   ACTIVE SG EASYFIND
-   PROGRAMME MATCHER
-========================================== */
+window.EasyFindMatcher = (() => {
+    const { QUESTIONS, RECOMMENDATIONS } = window.EasyFindData;
 
-(function () {
+    function getRecommendation(answers) {
+        if (!answers || typeof answers !== "object") {
+            return null;
+        }
 
-    const DATA = window.EasyFindData;
+        // Priority 1: Senior -> CALM
+        if (answers.senior === true) {
+            return RECOMMENDATIONS.CALM;
+        }
 
+        // Priority 2: Body Composition
+        if (answers.body === true) {
+            return RECOMMENDATIONS.BODY_COMPOSITION;
+        }
 
-    /* ======================================
-       1. NORMALISE TEXT
-    ====================================== */
+        // Priority 3: Strength
+        if (answers.strength === true) {
+            return RECOMMENDATIONS.STRENGTH;
+        }
 
-    function normalize(value) {
+        // Priority 4: HIIT
+        if (answers.hiit === true) {
+            return RECOMMENDATIONS.PERFORM;
+        }
 
-        return String(value ?? '')
+        return null;
+    }
 
+    function getNextQuestion(answers) {
+        // Seniors receive CALM as the highest-priority recommendation.
+        if (answers.senior === true) {
+            return null;
+        }
+
+        // Check the remaining questions in priority order.
+        const remainingQuestions = QUESTIONS.filter(question => {
+            return answers[question.id] === undefined;
+        });
+
+        return remainingQuestions[0] || null;
+    }
+
+    function getSearchUrl(recommendation, location) {
+        const params = new URLSearchParams({
+            "activity-ids": "QUgkH9BeTmgcWHQAWzm56",
+            keywords: recommendation.searchKeywords,
+            "postal-code": location === "OTH"
+                ? "528523"
+                : "469662"
+        });
+
+        return `${window.EasyFindData.CONFIG.ACTIVESG_BASE_URL}?${params}`;
+    }
+
+    function normalise(value) {
+        return String(value || "")
             .toLowerCase()
-
-            .replace(/[–—-]/g, ' ')
-
-            .replace(/\s+/g, ' ')
-
+            .replace(/[^a-z0-9]+/g, " ")
             .trim();
-
     }
 
+    function matchesRecommendation(programme, recommendation) {
+        if (!programme || !recommendation) {
+            return false;
+        }
 
-    /* ======================================
-       2. IDENTIFY LOCATION
-    ====================================== */
-
-    function getLocationId(value) {
-
-        const text = normalize(value);
-
-        const cleaned = text
-
-            .replace(/\s*\([^)]*away\)\s*$/, '')
-
-            .replace(/^\(prog\)\s*/, '')
-
-            .replace(/\s*@\s*/g, '@');
-
-
-        const aliases = {
-
-            'active health lab heartbeat@bedok': 'bedok',
-
-            'active health lab our tampines hub': 'tampines',
-
-            'heartbeat@bedok': 'bedok',
-
-            'our tampines hub': 'tampines'
-
-        };
-
-
-        return aliases[cleaned] || null;
-
-    }
-
-
-    /* ======================================
-       3. IDENTIFY ASSESSMENTS
-    ====================================== */
-
-    function isAssessment(value) {
-
-        const text = normalize(value);
-
-        return (
-
-            /assessment\s*(?:&|and)\s*check\s*in/.test(text)
-
-            ||
-
-            /\bbody composition\b/.test(text)
-
+        const name = normalise(
+            programme.name || programme.title || programme.programmeName
         );
 
+        return recommendation.programmes.some(programmeName => {
+            const target = normalise(programmeName);
+
+            return name === target ||
+                name.includes(target);
+        });
     }
 
-
-    /* ======================================
-       4. IDENTIFY PROGRAMME VERSION
-    ====================================== */
-
-    function getVersion(value, family) {
-
-        const text = normalize(value);
-
-        const pattern = new RegExp(
-
-            '\\b' +
-            family +
-            '\\s*([12])(?:\\.0)?(?![\\d.])',
-
-            'i'
-
-        );
-
-        const match = text.match(pattern);
-
-        return match ? match[1] : null;
-
-    }
-
-
-    /* ======================================
-       5. MATCH PROGRAMME CATEGORY
-    ====================================== */
-
-    function matchesProgramme(name, category, version = null) {
-
-        const text = normalize(name);
-
-
-        switch (category) {
-
-
-            case 'calm': {
-
-                const foundVersion =
-                    getVersion(text, 'calm');
-
-                return (
-
-                    foundVersion !== null
-
-                    &&
-
-                    (!version || foundVersion === version)
-
-                );
-
-            }
-
-
-            case 'strength': {
-
-                if (isAssessment(text)) {
-                    return false;
-                }
-
-                const foundVersion =
-                    getVersion(text, 'strength');
-
-                return (
-
-                    foundVersion !== null
-
-                    &&
-
-                    (!version || foundVersion === version)
-
-                );
-
-            }
-
-
-            case 'perform': {
-
-                if (isAssessment(text)) {
-                    return false;
-                }
-
-                const foundVersion =
-                    getVersion(text, 'perform');
-
-                return (
-
-                    foundVersion !== null
-
-                    &&
-
-                    (!version || foundVersion === version)
-
-                );
-
-            }
-
-
-            case 'manage': {
-
-                return (
-
-                    /\bmanage\b/.test(text)
-
-                    ||
-
-                    /\bhigh\s*3\b/.test(text)
-
-                    ||
-
-                    /post\s*knee/.test(text)
-
-                    ||
-
-                    /knee\s*rehabilitation/.test(text)
-
-                );
-
-            }
-
-
-            case 'assess': {
-
-                return isAssessment(text);
-
-            }
-
-
-            default:
-
-                return false;
-
-        }
-
-    }
-
-
-    /* ======================================
-       6. IDENTIFY CLASS FROM SEARCH INPUT
-    ====================================== */
-
-    function identifyClass(value) {
-
-        const text = normalize(value);
-
-        if (!text) return null;
-
-
-        let category = null;
-
-
-        if (
-
-            /\bassessment\b/.test(text)
-
-            ||
-
-            /check\s*in/.test(text)
-
-            ||
-
-            /\bbody composition\b/.test(text)
-
-        ) {
-
-            category = 'assess';
-
-        }
-
-        else if (
-
-            /\bcalm\b/.test(text)
-
-            ||
-
-            /combat age related loss of muscle/.test(text)
-
-            ||
-
-            /\bsenior\b/.test(text)
-
-        ) {
-
-            category = 'calm';
-
-        }
-
-        else if (
-
-            /\bstrength\b/.test(text)
-
-            ||
-
-            /muscle building/.test(text)
-
-        ) {
-
-            category = 'strength';
-
-        }
-
-        else if (
-
-            /\bperform\b/.test(text)
-
-            ||
-
-            /high intensity/.test(text)
-
-        ) {
-
-            category = 'perform';
-
-        }
-
-        else if (
-
-            /\bmanage\b/.test(text)
-
-            ||
-
-            /\bhigh\s*3\b/.test(text)
-
-            ||
-
-            /\bknee\b/.test(text)
-
-        ) {
-
-            category = 'manage';
-
-        }
-
-
-        if (!category) return null;
-
-
-        let version = null;
-
-
-        if (
-
-            category === 'calm'
-
-            ||
-
-            category === 'strength'
-
-            ||
-
-            category === 'perform'
-
-        ) {
-
-            version = getVersion(text, category);
-
-        }
-
-
-        return {
-
-            category,
-
-            version
-
-        };
-
-    }
-
-
-    /* ======================================
-       7. MATCH CATEGORY DATA
-    ====================================== */
-
-    function getCategory(id) {
-
-        return DATA.CATEGORIES.find(
-
-            category => category.id === id
-
-        ) || null;
-
-    }
-
-
-    /* ======================================
-       8. EXPORT MATCHER
-    ====================================== */
-
-    window.EasyFindMatcher = Object.freeze({
-
-        normalize,
-
-        getLocationId,
-
-        isAssessment,
-
-        getVersion,
-
-        matchesProgramme,
-
-        identifyClass,
-
-        getCategory
-
-    });
-
+    return {
+        getRecommendation,
+        getNextQuestion,
+        getSearchUrl,
+        normalise,
+        matchesRecommendation
+    };
 })();
