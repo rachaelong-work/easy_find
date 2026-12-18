@@ -4,30 +4,38 @@
 ========================================================= */
 
 (() => {
+
     const Data = window.EasyFindData;
     const Matcher = window.EasyFindMatcher;
     const UI = window.EasyFindUI;
 
     const state = {
-        answers: {},
-        currentQuestionIndex: 0,
-        recommendation: null,
-        selectedLocation: null
+        selectedLocation: null,
+        currentStep: "welcome",
+        recommendation: null
     };
 
     function resetState() {
-        state.answers = {};
-        state.currentQuestionIndex = 0;
-        state.recommendation = null;
+
         state.selectedLocation = null;
+        state.currentStep = "welcome";
+        state.recommendation = null;
+    }
+
+    function restart() {
+
+        resetState();
+        UI.renderWelcome(start);
     }
 
     function start() {
-        resetState();
+
+        state.currentStep = "location";
         showLocation();
     }
 
     function showLocation() {
+
         UI.renderLocation(
             Data.LOCATIONS,
             state.selectedLocation,
@@ -38,94 +46,103 @@
                 },
 
                 continue: () => {
+
                     if (!state.selectedLocation) {
                         alert("Please select your preferred location.");
                         return;
                     }
 
-                    showQuestion();
+                    state.currentStep = "senior";
+                    showSeniorQuestion();
                 },
 
-                back: () => UI.renderWelcome(start)
-            }
-        );
-    }
-
-    function showQuestion() {
-        const questions = Data.QUESTIONS;
-        const question = questions[state.currentQuestionIndex];
-
-        if (!question) {
-            showNoRecommendation();
-            return;
-        }
-
-        UI.renderQuestion(
-            question,
-            state.currentQuestionIndex + 1,
-            questions.length,
-            {
-                answer: handleAnswer,
-                back: goBack,
-                restart: () => {
-                    resetState();
+                back: () => {
+                    state.currentStep = "welcome";
                     UI.renderWelcome(start);
                 }
             }
         );
     }
 
-    function handleAnswer(answer) {
-        const question = Data.QUESTIONS[state.currentQuestionIndex];
+    function showSeniorQuestion() {
 
-        state.answers[question.id] = answer;
+        state.currentStep = "senior";
 
-        // A Yes answer immediately checks for the highest-priority match.
-        if (answer === true) {
-            state.recommendation = Matcher.getRecommendation(state.answers);
+        UI.renderQuestion(
+            Data.QUESTIONS[0],
+            1,
+            2,
+            {
+                answer: answer => {
 
-            if (state.recommendation) {
-                showRecommendation();
-                return;
+                    if (answer === true) {
+
+                        state.recommendation =
+                            Matcher.getSeniorRecommendation(true);
+
+                        showRecommendation();
+                        return;
+                    }
+
+                    showBodyQuestion();
+                },
+
+                back: showLocation,
+                restart
             }
-        }
-
-        // Skip strength for seniors, as CALM is the priority recommendation.
-        if (question.id === "senior" && answer === true) {
-            showRecommendation();
-            return;
-        }
-
-        state.currentQuestionIndex++;
-
-        if (state.currentQuestionIndex >= Data.QUESTIONS.length) {
-            showNoRecommendation();
-            return;
-        }
-
-        showQuestion();
+        );
     }
 
-    function goBack() {
-        if (state.currentQuestionIndex > 0) {
-            state.currentQuestionIndex--;
-            delete state.answers[
-                Data.QUESTIONS[state.currentQuestionIndex].id
-            ];
-        } else {
-            showLocation();
-            return;
-        }
+    function showBodyQuestion() {
 
-        showQuestion();
+        state.currentStep = "body";
+
+        UI.renderQuestion(
+            Data.QUESTIONS[1],
+            2,
+            2,
+            {
+                answer: answer => {
+
+                    if (answer === true) {
+                        showBodyFollowUp();
+                    } else {
+                        showNoRecommendation();
+                    }
+                },
+
+                back: showSeniorQuestion,
+                restart
+            }
+        );
+    }
+
+    function showBodyFollowUp() {
+
+        state.currentStep = "bodyFollowUp";
+
+        UI.renderBodyFollowUp(
+            Data.BODY_FOLLOW_UP,
+            {
+                select: optionId => {
+
+                    state.recommendation =
+                        Matcher.getBodyRecommendation(optionId);
+
+                    if (state.recommendation) {
+                        showRecommendation();
+                    }
+                },
+
+                back: showBodyQuestion,
+                restart
+            }
+        );
     }
 
     function showRecommendation() {
-        const recommendation =
-            state.recommendation ||
-            Matcher.getRecommendation(state.answers);
 
-        if (!recommendation) {
+        if (!state.recommendation) {
             showNoRecommendation();
             return;
         }
@@ -135,45 +152,49 @@
         );
 
         const searchUrl = Matcher.getSearchUrl(
-            recommendation,
+            state.recommendation,
             state.selectedLocation
         );
 
+        state.currentStep = "recommendation";
+
         UI.renderRecommendation(
-            recommendation,
+            state.recommendation,
             location,
             searchUrl,
             {
-                openSearch: url => window.open(
-                    url,
-                    "_blank",
-                    "noopener,noreferrer"
-                ),
+                openSearch: url => {
+                    window.open(
+                        url,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+                },
 
-                restart: () => {
-                    resetState();
-                    UI.renderWelcome(start);
-                }
+                restart
             }
         );
     }
 
     function showNoRecommendation() {
-        const location = Data.LOCATIONS.find(
-            item => item.id === state.selectedLocation
-        );
 
-        UI.renderNoRecommendation(location, {
-            restart: () => {
-                resetState();
-                UI.renderWelcome(start);
-            }
+        state.currentStep = "noRecommendation";
+
+        UI.renderNoRecommendation({
+            openSearch: () => {
+                window.open(
+                    Data.CONFIG.ACTIVESG_BASE_URL,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+            },
+
+            restart
         });
     }
 
-    function initialise() {
+    document.addEventListener("DOMContentLoaded", () => {
         UI.renderWelcome(start);
-    }
+    });
 
-    document.addEventListener("DOMContentLoaded", initialise);
 })();
