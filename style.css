@@ -1,1 +1,1159 @@
-*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#20252b;font:20px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;background:white;min-height:100vh}header{background:#b50936;color:white;padding:24px}header h1{font-size:clamp(28px,6vw,40px);margin:0}header p{margin:4px 0}section{padding:24px}h2{font-size:30px;line-height:1.2}h3{font-size:24px;margin:0 0 8px}button,input,a.action{font:inherit}button,a.action{display:block;width:100%;padding:18px;margin:12px 0;border:2px solid #b50936;border-radius:12px;background:#b50936;color:white;font-weight:650;text-align:center;cursor:pointer;text-decoration:none;min-height:60px}button.choice{background:white;color:#20252b;border-color:#a7adb5;text-align:left}button.choice span{display:block;font-weight:400;font-size:18px}button.secondary,a.secondary{background:white;color:#8e092c}button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #155ab6;outline-offset:4px}input{width:100%;padding:14px;border:2px solid #777;border-radius:8px}article,.notice{border:1px solid #a7adb5;border-radius:12px;padding:18px;margin:16px 0}article p{margin:8px 0}.available{color:#176346;font-weight:bold}.muted,footer{color:#505963;font-size:16px}footer{padding:24px;border-top:1px solid #ddd}.progress{font-weight:bold;color:#8e092c}button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:480px){section,header{padding:18px}}
+
+/* ==========================================
+   ACTIVE SG EASYFIND
+   MAIN STYLESHEET
+========================================== */
+
+
+/* ==========================================
+   1. DESIGN VARIABLES
+========================================== */
+
+:root {
+
+    --primary: #a90d3b;
+
+    --primary-dark: #85082d;
+
+    --primary-light: #fff0f4;
+
+    --background: #f5f6f8;
+
+    --surface: #ffffff;
+
+    --text: #24272e;
+
+    --muted: #6c7480;
+
+    --border: #e3e6eb;
+
+    --success: #18734f;
+
+    --success-light: #eaf6ef;
+
+    --warning: #805b13;
+
+    --warning-light: #fff7e7;
+
+    --radius: 16px;
+
+    --shadow:
+        0 12px 36px rgba(0, 0, 0, 0.06);
+
+}
+
+
+/* ==========================================
+   2. GLOBAL RESET
+========================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family:
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+}
+
+
+button,
+input {
+
+    font: inherit;
+
+}
+
+
+button,
+a {
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+a {
+
+    color: inherit;
+
+}
+
+
+/* ==========================================
+   3. APPLICATION CONTAINER
+========================================== */
+
+.app-container {
+
+    width: min(100%, 1100px);
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    background: var(--surface);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+#main-content {
+
+    min-height: 620px;
+
+}
+
+
+/* ==========================================
+   4. WEBSITE HEADER
+========================================== */
+
+.site-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px clamp(20px, 5vw, 55px);
+
+    background: #ffffff;
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--text);
+
+    text-decoration: none;
+
+}
+
+
+.brand-mark {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+}
+
+
+.brand-text strong {
+
+    display: block;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+}
+
+
+.brand-text small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--primary);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+
+.prototype-label {
+
+    padding: 6px 11px;
+
+    border-radius: 30px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+}
+
+
+/* ==========================================
+   5. APPLICATION SCREEN
+========================================== */
+
+.application-screen {
+
+    min-height: 560px;
+
+    padding:
+        clamp(30px, 6vw, 65px)
+        clamp(20px, 8vw, 95px);
+
+}
+
+
+.welcome-container {
+
+    max-width: 700px;
+
+    margin: 30px auto;
+
+    text-align: center;
+
+}
+
+
+.eyebrow {
+
+    margin: 0 0 12px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+}
+
+
+.screen-heading {
+
+    margin: 12px 0;
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: clamp(29px, 4.5vw, 42px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+
+    line-height: 1.2;
+
+}
+
+
+.welcome-heading {
+
+    margin: 10px 0;
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: clamp(38px, 6vw, 62px);
+
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    line-height: 1.1;
+
+}
+
+
+.welcome-description {
+
+    max-width: 550px;
+
+    margin: 18px auto 26px;
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+}
+
+
+/* ==========================================
+   6. WELCOME VISUAL
+========================================== */
+
+.welcome-visual {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+
+    min-height: 190px;
+
+    margin: 25px 0;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff0f4,
+            #f8e1e9,
+            #f5f6f8
+        );
+
+}
+
+
+.visual-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 75px;
+
+    height: 75px;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    box-shadow: var(--shadow);
+
+    font-size: 34px;
+
+    transform: rotate(-4deg);
+
+}
+
+
+.visual-icon:nth-child(2) {
+
+    transform: translateY(-15px) rotate(4deg);
+
+}
+
+
+.visual-icon:nth-child(3) {
+
+    transform: rotate(-2deg);
+
+}
+
+
+/* ==========================================
+   7. BUTTONS
+========================================== */
+
+.primary-button,
+.secondary-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 50px;
+
+    padding: 12px 22px;
+
+    border: 2px solid var(--primary);
+
+    border-radius: 12px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.primary-button {
+
+    background: var(--primary);
+
+    color: #ffffff;
+
+}
+
+
+.primary-button:hover:not(:disabled) {
+
+    background: var(--primary-dark);
+
+    border-color: var(--primary-dark);
+
+    transform: translateY(-2px);
+
+}
+
+
+.secondary-button {
+
+    margin-top: 25px;
+
+    background: #ffffff;
+
+    color: var(--primary);
+
+}
+
+
+.secondary-button:hover {
+
+    background: var(--primary-light);
+
+}
+
+
+.welcome-container .primary-button {
+
+    min-width: 240px;
+
+    min-height: 55px;
+
+}
+
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+
+    outline: 3px solid #2874c8;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   8. QUESTION CONTAINER
+========================================== */
+
+.question-container {
+
+    max-width: 760px;
+
+    margin: 0 auto;
+
+}
+
+
+.question-description {
+
+    margin: 10px 0 25px;
+
+    color: var(--muted);
+
+}
+
+
+.progress-label {
+
+    margin: 0 0 9px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+}
+
+
+.progress-track {
+
+    height: 7px;
+
+    margin-bottom: 35px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #e9ebef;
+
+}
+
+
+.progress-fill {
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: var(--primary);
+
+    transition: width 0.25s ease;
+
+}
+
+
+.selected-location {
+
+    display: inline-block;
+
+    margin: 12px 0;
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   9. LOCATION AND CATEGORY CARDS
+========================================== */
+
+.choice-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin: 20px 0;
+
+}
+
+
+.choice {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 110px;
+
+    padding: 20px;
+
+    border: 1.5px solid var(--border);
+
+    border-radius: var(--radius);
+
+    background: #ffffff;
+
+    color: var(--text);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        border 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+.choice:hover {
+
+    border-color: var(--primary);
+
+    background: #fffafb;
+
+    transform: translateY(-2px);
+
+}
+
+
+.choice.selected {
+
+    border-color: var(--primary);
+
+    background: var(--primary-light);
+
+    box-shadow:
+        inset 0 0 0 1px var(--primary);
+
+}
+
+
+.choice > span:first-child {
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+}
+
+
+.button-description {
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+}
+
+
+.category-intro {
+
+    margin-top: 30px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   10. CLASS NAME SEARCH
+========================================== */
+
+.search-section {
+
+    margin: 25px 0;
+
+    padding: 22px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    background: #fafbfc;
+
+}
+
+
+.search-label {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-weight: 800;
+
+}
+
+
+.search-section input {
+
+    width: 100%;
+
+    min-height: 49px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d5d9df;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: var(--text);
+
+}
+
+
+.search-section input::placeholder {
+
+    color: #9ba1aa;
+
+}
+
+
+.search-section .primary-button {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+}
+
+
+.search-hint {
+
+    min-height: 22px;
+
+    margin: 7px 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+.muted-text {
+
+    margin-top: 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================
+   11. RESULTS SECTION
+========================================== */
+
+.result-context {
+
+    margin: 12px 0 25px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+.results-container {
+
+    max-width: 760px;
+
+    margin: 25px auto 0;
+
+}
+
+
+.result-count {
+
+    margin-bottom: 20px;
+
+    color: var(--success);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+}
+
+
+.programme-card {
+
+    margin-bottom: 16px;
+
+    padding: 23px;
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    background: #ffffff;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.035);
+
+}
+
+
+.programme-name {
+
+    margin: 0 0 12px;
+
+    font-family: "Manrope", Arial, sans-serif;
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+}
+
+
+.programme-venue {
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.programme-date {
+
+    color: var(--text);
+
+    font-size: 14px;
+
+}
+
+
+.programme-detail {
+
+    margin: 5px 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+.available-label {
+
+    display: inline-block;
+
+    margin: 12px 0;
+
+    padding: 6px 11px;
+
+    border-radius: 30px;
+
+    background: var(--success-light);
+
+    color: var(--success);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+}
+
+
+.programme-card .primary-button {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+}
+
+
+/* ==========================================
+   12. FALLBACK LINKS
+========================================== */
+
+.notice {
+
+    margin: 18px 0;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: var(--warning-light);
+
+    color: var(--warning);
+
+    font-size: 14px;
+
+}
+
+
+.action-link {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 49px;
+
+    margin: 12px 0;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--primary);
+
+    border-radius: 11px;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    font-weight: 800;
+
+    text-decoration: none;
+
+    transition: background 0.2s ease;
+
+}
+
+
+.action-link:hover {
+
+    background: #f8dce5;
+
+}
+
+
+/* ==========================================
+   13. LOADING STATE
+========================================== */
+
+.loading-message {
+
+    padding: 80px 15px;
+
+    color: var(--muted);
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   14. WEBSITE FOOTER
+========================================== */
+
+.site-footer {
+
+    padding: 25px clamp(20px, 5vw, 55px);
+
+    border-top: 1px solid var(--border);
+
+    background: #fafafa;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+.site-footer p {
+
+    margin: 6px 0;
+
+}
+
+
+.site-footer strong {
+
+    color: var(--text);
+
+}
+
+
+.footer-disclaimer {
+
+    max-width: 850px;
+
+}
+
+
+/* ==========================================
+   15. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 720px) {
+
+    .application-screen {
+
+        padding: 35px 24px;
+
+    }
+
+    .choice-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* ==========================================
+   16. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 480px) {
+
+    .site-header {
+
+        padding: 14px 18px;
+
+    }
+
+    .prototype-label {
+
+        font-size: 9px;
+
+    }
+
+    .brand-mark {
+
+        width: 36px;
+
+        height: 36px;
+
+    }
+
+    .brand-text strong {
+
+        font-size: 14px;
+
+    }
+
+    .application-screen {
+
+        min-height: 550px;
+
+        padding: 28px 18px;
+
+    }
+
+    .welcome-heading {
+
+        font-size: 38px;
+
+    }
+
+    .welcome-description {
+
+        font-size: 15px;
+
+    }
+
+    .welcome-visual {
+
+        min-height: 145px;
+
+        gap: 12px;
+
+    }
+
+    .visual-icon {
+
+        width: 58px;
+
+        height: 58px;
+
+        font-size: 27px;
+
+    }
+
+    .programme-card {
+
+        padding: 18px;
+
+    }
+
+    .programme-name {
+
+        font-size: 18px;
+
+    }
+
+    .site-footer {
+
+        padding: 20px 18px;
+
+    }
+
+}
+
+
+/* ==========================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+    }
+
+}
