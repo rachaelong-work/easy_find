@@ -1,315 +1,658 @@
 
 /* =========================================================
-   EASYFIND - APPLICATION CONTROLLER
+   EASYFIND - UI RENDERER
+   Handles all questionnaire screens and displays.
 ========================================================= */
 
-(() => {
+window.EasyFindUI = (() => {
+
     "use strict";
 
-    const Data = window.EasyFindData;
-    const Matcher = window.EasyFindMatcher;
-    const UI = window.EasyFindUI;
-
-    // Check that all required modules have loaded.
-    if (!Data || !Matcher || !UI) {
-        console.error("EasyFind modules failed to initialise.", {
-            EasyFindData: !!Data,
-            EasyFindMatcher: !!Matcher,
-            EasyFindUI: !!UI
-        });
-        return;
-    }
-
-    const state = {
-        selectedLocation: null,
-        recommendation: null,
-        currentStep: "welcome"
-    };
-
     // =====================================================
-    // RESET AND RESTART
+    // MAIN SCREEN
     // =====================================================
 
-    function resetState() {
-        state.selectedLocation = null;
-        state.recommendation = null;
-        state.currentStep = "welcome";
-    }
+    const screen = document.getElementById("screen");
 
-    function restart() {
-        resetState();
-        UI.renderWelcome(start);
-    }
-
-    // =====================================================
-    // START APPLICATION
-    // =====================================================
-
-    function start() {
-        state.currentStep = "location";
-        showLocation();
-    }
-
-    // =====================================================
-    // LOCATION SELECTION
-    // =====================================================
-
-    function showLocation() {
-        state.currentStep = "location";
-
-        UI.renderLocation(
-            Data.LOCATIONS,
-            state.selectedLocation,
-            {
-                select(id) {
-                    state.selectedLocation = id;
-                    showLocation();
-                },
-
-                continue() {
-                    if (!state.selectedLocation) {
-                        alert("Please select your preferred location.");
-                        return;
-                    }
-
-                    showSeniorQuestion();
-                },
-
-                back() {
-                    UI.renderWelcome(start);
-                }
-            }
+    if (!screen) {
+        console.error(
+            'EasyFind UI initialisation failed: element "#screen" not found.'
         );
+        return {};
     }
 
     // =====================================================
-    // QUESTION 1: ARE YOU A SENIOR?
+    // HELPER FUNCTIONS
     // =====================================================
 
-    function showSeniorQuestion() {
-        state.currentStep = "senior";
-
-        UI.renderQuestion(
-            Data.QUESTIONS.senior,
-            {
-                answer(answer) {
-                    if (answer === true) {
-                        state.recommendation =
-                            Matcher.getSeniorRecommendation(true);
-
-                        showRecommendation();
-                        return;
-                    }
-
-                    // Non-senior: choose assessment or group class.
-                    showInterestOptions();
-                },
-
-                back: showLocation,
-                restart
-            }
-        );
+    function clearScreen() {
+        screen.innerHTML = "";
     }
 
-    // =====================================================
-    // QUESTION 2: ASSESSMENT OR GROUP EXERCISE?
-    // =====================================================
+    function createElement(tag, className = "", text = undefined) {
 
-    function showInterestOptions() {
-        state.currentStep = "interest";
+        const element = document.createElement(tag);
 
-        const options = [
-            {
-                id: "assessment",
-                title: "Assessment",
-                description:
-                    "I want to understand my body, strength or sports performance."
-            },
-            {
-                id: "groupClass",
-                title: "Group exercise class",
-                description:
-                    "I want to participate in a structured group workout."
-            }
-        ];
-
-        UI.renderChoiceScreen(
-            Data.QUESTIONS.interest.question,
-            Data.QUESTIONS.interest.description,
-            options,
-            {
-                select(optionId) {
-                    if (optionId === "assessment") {
-                        showAssessmentOptions();
-                    } else if (optionId === "groupClass") {
-                        showGroupOptions();
-                    }
-                },
-
-                back: showSeniorQuestion,
-                restart
-            }
-        );
-    }
-
-    // =====================================================
-    // ASSESSMENT OPTIONS
-    // =====================================================
-
-    function showAssessmentOptions() {
-        state.currentStep = "assessment";
-
-        UI.renderChoiceScreen(
-            "What would you like to learn more about?",
-            "Choose the type of assessment that interests you.",
-            Data.ASSESSMENT_OPTIONS,
-            {
-                select(optionId) {
-                    state.recommendation =
-                        Matcher.getAssessmentRecommendation(optionId);
-
-                    showRecommendation();
-                },
-
-                back: showInterestOptions,
-                restart
-            }
-        );
-    }
-
-    // =====================================================
-    // GROUP EXERCISE CLASS OPTIONS
-    // =====================================================
-
-    function showGroupOptions() {
-        state.currentStep = "groupClass";
-
-        UI.renderChoiceScreen(
-            "What are your fitness goals?",
-            "Choose the type of group exercise class you would like to try.",
-            Data.GROUP_CLASS_OPTIONS,
-            {
-                select(optionId) {
-                    state.recommendation =
-                        Matcher.getGroupRecommendation(optionId);
-
-                    showRecommendation();
-                },
-
-                back: showInterestOptions,
-                restart
-            }
-        );
-    }
-
-    // =====================================================
-    // DISPLAY RECOMMENDATION
-    // =====================================================
-
-    function showRecommendation() {
-        if (!state.recommendation) {
-            showNoRecommendation();
-            return;
+        if (className) {
+            element.className = className;
         }
 
-        const location = Data.LOCATIONS.find(
-            item => item.id === state.selectedLocation
-        );
-
-        if (!location) {
-            console.error("Selected location could not be found.");
-            showLocation();
-            return;
+        if (text !== undefined) {
+            element.textContent = text;
         }
 
-        const searchUrl = Matcher.getSearchUrl(
-            state.recommendation,
-            state.selectedLocation
+        return element;
+    }
+
+    function createButton(text, onClick, className = "primary-button") {
+
+        const button = createElement(
+            "button",
+            className,
+            text
         );
 
-        state.currentStep = "recommendation";
+        button.type = "button";
 
-        UI.renderRecommendation(
-            state.recommendation,
-            location,
-            searchUrl,
-            {
-                openSearch(url) {
-                    window.open(
-                        url,
-                        "_blank",
-                        "noopener,noreferrer"
-                    );
-                },
+        if (typeof onClick === "function") {
+            button.addEventListener("click", onClick);
+        }
 
-                restart
-            }
+        return button;
+    }
+
+    function createBackButton(onClick) {
+
+        return createButton(
+            "← Back",
+            onClick,
+            "text-button"
+        );
+    }
+
+    function createRestartButton(onClick) {
+
+        return createButton(
+            "Start again",
+            onClick,
+            "text-button"
         );
     }
 
     // =====================================================
-    // FULLY BOOKED SCREEN
+    // 1. WELCOME SCREEN
     // =====================================================
 
-    function showFullyBooked(programmeName) {
-        state.currentStep = "fullyBooked";
+    function renderWelcome(onStart) {
 
-        if (typeof UI.renderFullyBooked !== "function") {
-            console.error(
-                "renderFullyBooked() is missing from ui-renderer.js"
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "welcome-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "ACTIVE HEALTH CLASS FINDER"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h1",
+                "",
+                "Let's get active together!"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "intro-text",
+                "Answer a few simple questions and we'll recommend a programme that suits your needs."
+            )
+        );
+
+        container.appendChild(
+            createButton(
+                "Find a class for me",
+                onStart,
+                "primary-button"
+            )
+        );
+
+        screen.appendChild(container);
+    }
+
+    // =====================================================
+    // 2. LOCATION SELECTION
+    // =====================================================
+
+    function renderLocation(
+        locations,
+        selectedLocation,
+        actions
+    ) {
+
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "location-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "YOUR PREFERRED LOCATION"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h2",
+                "",
+                "Where would you like to attend?"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "question-description",
+                "Choose the Active Health location that is most convenient for you."
+            )
+        );
+
+        const locationOptions = createElement(
+            "div",
+            "location-options"
+        );
+
+        locations.forEach(location => {
+
+            const button = createButton(
+                "",
+                () => actions.select(location.id),
+                "choice-card"
             );
-            return;
+
+            button.setAttribute(
+                "aria-pressed",
+                String(selectedLocation === location.id)
+            );
+
+            if (selectedLocation === location.id) {
+                button.classList.add("selected");
+            }
+
+            button.appendChild(
+                createElement(
+                    "strong",
+                    "",
+                    location.name
+                )
+            );
+
+            button.appendChild(
+                createElement(
+                    "span",
+                    "",
+                    location.address
+                )
+            );
+
+            locationOptions.appendChild(button);
+
+        });
+
+        container.appendChild(locationOptions);
+
+        container.appendChild(
+            createButton(
+                "Continue",
+                actions.continue,
+                "primary-button"
+            )
+        );
+
+        container.appendChild(
+            createBackButton(actions.back)
+        );
+
+        screen.appendChild(container);
+    }
+
+    // =====================================================
+    // 3. YES / NO QUESTION SCREEN
+    // =====================================================
+
+    function renderQuestion(question, actions) {
+
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "question-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "LET'S FIND YOUR PROGRAMME"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h2",
+                "",
+                question.question
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "question-description",
+                question.description
+            )
+        );
+
+        const answerButtons = createElement(
+            "div",
+            "answer-buttons"
+        );
+
+        answerButtons.appendChild(
+            createButton(
+                "Yes",
+                () => actions.answer(true),
+                "primary-button"
+            )
+        );
+
+        answerButtons.appendChild(
+            createButton(
+                "No",
+                () => actions.answer(false),
+                "secondary-button"
+            )
+        );
+
+        container.appendChild(answerButtons);
+
+        container.appendChild(
+            createBackButton(actions.back)
+        );
+
+        container.appendChild(
+            createRestartButton(actions.restart)
+        );
+
+        screen.appendChild(container);
+    }
+
+    // =====================================================
+    // 4. ASSESSMENT / GROUP EXERCISE CHOICE SCREEN
+    // =====================================================
+
+    function renderChoiceScreen(
+        title,
+        description,
+        options,
+        actions
+    ) {
+
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "question-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "FIND YOUR PROGRAMME"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h2",
+                "",
+                title
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "question-description",
+                description
+            )
+        );
+
+        const optionsContainer = createElement(
+            "div",
+            "follow-up-options"
+        );
+
+        options.forEach(option => {
+
+            const button = createButton(
+                "",
+                () => actions.select(option.id),
+                "choice-card follow-up-card"
+            );
+
+            button.appendChild(
+                createElement(
+                    "strong",
+                    "",
+                    option.title
+                )
+            );
+
+            button.appendChild(
+                createElement(
+                    "span",
+                    "",
+                    option.description
+                )
+            );
+
+            button.appendChild(
+                createElement(
+                    "span",
+                    "choice-arrow",
+                    "Choose this →"
+                )
+            );
+
+            optionsContainer.appendChild(button);
+
+        });
+
+        container.appendChild(optionsContainer);
+
+        container.appendChild(
+            createBackButton(actions.back)
+        );
+
+        container.appendChild(
+            createRestartButton(actions.restart)
+        );
+
+        screen.appendChild(container);
+    }
+
+    // =====================================================
+    // 5. RECOMMENDATION SCREEN
+    // =====================================================
+
+    function renderRecommendation(
+        recommendation,
+        location,
+        searchUrl,
+        actions
+    ) {
+
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "results-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "YOUR MATCH"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h2",
+                "",
+                "We've found something for you!"
+            )
+        );
+
+        // Recommendation card
+        const card = createElement(
+            "article",
+            "recommendation-card"
+        );
+
+        card.appendChild(
+            createElement(
+                "span",
+                "recommendation-label",
+                "RECOMMENDED FOR YOU"
+            )
+        );
+
+        card.appendChild(
+            createElement(
+                "h3",
+                "",
+                recommendation.title
+            )
+        );
+
+        card.appendChild(
+            createElement(
+                "p",
+                "",
+                recommendation.description
+            )
+        );
+
+        // Programme options
+        const programmeList = createElement(
+            "div",
+            "programme-list"
+        );
+
+        recommendation.programmes.forEach(programme => {
+
+            const programmeBox = createElement(
+                "div",
+                "programme-option",
+                programme
+            );
+
+            programmeList.appendChild(programmeBox);
+
+        });
+
+        card.appendChild(programmeList);
+
+        // Preferred venue
+        if (location) {
+
+            card.appendChild(
+                createElement(
+                    "p",
+                    "venue-label",
+                    `Preferred venue: ${location.name}`
+                )
+            );
+
         }
 
-        UI.renderFullyBooked(programmeName, {
-            openSearch() {
-                window.open(
-                    Data.CONFIG.ACTIVESG_BASE_URL,
-                    "_blank",
-                    "noopener,noreferrer"
-                );
-            },
+        container.appendChild(card);
 
-            restart
-        });
-    }
-
-    // =====================================================
-    // NO RECOMMENDATION
-    // =====================================================
-
-    function showNoRecommendation() {
-        state.currentStep = "noRecommendation";
-
-        UI.renderNoRecommendation({
-            openSearch() {
-                window.open(
-                    Data.CONFIG.ACTIVESG_BASE_URL,
-                    "_blank",
-                    "noopener,noreferrer"
-                );
-            },
-
-            restart
-        });
-    }
-
-    // =====================================================
-    // INITIALISE APPLICATION
-    // =====================================================
-
-    function initialise() {
-        UI.renderWelcome(start);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initialise,
-            { once: true }
+        // Availability information
+        container.appendChild(
+            createElement(
+                "p",
+                "availability-note",
+                "Check the official ActiveSG listing for available sessions, schedules, fees and registration details. Availability must be confirmed on ActiveSG."
+            )
         );
-    } else {
-        initialise();
+
+        // Search ActiveSG
+        container.appendChild(
+            createButton(
+                "Search ActiveSG programmes",
+                () => actions.openSearch(searchUrl),
+                "primary-button"
+            )
+        );
+
+        container.appendChild(
+            createRestartButton(actions.restart)
+        );
+
+        screen.appendChild(container);
     }
+
+    // =====================================================
+    // 6. FULLY BOOKED SCREEN
+    // =====================================================
+
+    function renderFullyBooked(
+        programmeName,
+        actions
+    ) {
+
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "results-screen fully-booked-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "CLASS AVAILABILITY"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h2",
+                "",
+                "Programmes Fully Booked"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "intro-text",
+                `Sorry! There are currently no available sessions listed for ${programmeName} at your selected venue.`
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "availability-note",
+                "Please check again later for new class schedules and registration opportunities."
+            )
+        );
+
+        container.appendChild(
+            createButton(
+                "Search other ActiveSG programmes",
+                actions.openSearch,
+                "primary-button"
+            )
+        );
+
+        container.appendChild(
+            createRestartButton(actions.restart)
+        );
+
+        screen.appendChild(container);
+    }
+
+    // =====================================================
+    // 7. NO RECOMMENDATION SCREEN
+    // =====================================================
+
+    function renderNoRecommendation(actions) {
+
+        clearScreen();
+
+        const container = createElement(
+            "section",
+            "results-screen"
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "eyebrow",
+                "LET'S KEEP EXPLORING"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "h2",
+                "",
+                "Let's explore more programmes!"
+            )
+        );
+
+        container.appendChild(
+            createElement(
+                "p",
+                "intro-text",
+                "You can explore other Active Health programmes to find something that suits your interests."
+            )
+        );
+
+        container.appendChild(
+            createButton(
+                "Explore ActiveSG programmes",
+                actions.openSearch,
+                "primary-button"
+            )
+        );
+
+        container.appendChild(
+            createRestartButton(actions.restart)
+        );
+
+        screen.appendChild(container);
+    }
+
+    // =====================================================
+    // EXPORT UI FUNCTIONS
+    // =====================================================
+
+    return {
+
+        renderWelcome,
+
+        renderLocation,
+
+        renderQuestion,
+
+        renderChoiceScreen,
+
+        renderRecommendation,
+
+        renderFullyBooked,
+
+        renderNoRecommendation
+
+    };
 
 })();
