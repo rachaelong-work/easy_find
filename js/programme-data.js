@@ -4,16 +4,19 @@
 ========================================================= */
 
 window.EasyFindData = (() => {
+
     const LOCATIONS = [
         {
             id: "HBB",
             name: "Heartbeat@Bedok",
-            address: "11 Bedok North Street 1"
+            address: "11 Bedok North Street 1",
+            postalCode: "469662"
         },
         {
             id: "OTH",
             name: "Our Tampines Hub",
-            address: "1 Tampines Walk"
+            address: "1 Tampines Walk",
+            postalCode: "528523"
         }
     ];
 
@@ -23,9 +26,8 @@ window.EasyFindData = (() => {
             title: "CALM",
             programmes: ["CALM 1", "CALM 2"],
             description:
-                "Explore gentle exercise programmes designed for seniors.",
-            keywords: ["calm"],
-            searchKeywords: "calm"
+                "Explore exercise programmes designed to support seniors in maintaining their fitness, mobility and overall well-being.",
+            keywords: "calm"
         },
 
         BODY_COMPOSITION: {
@@ -33,29 +35,26 @@ window.EasyFindData = (() => {
             title: "Body Composition Assessment",
             programmes: ["Body Composition Assessment"],
             description:
-                "Understand your body composition and establish a baseline.",
-            keywords: ["body composition"],
-            searchKeywords: "body composition"
+                "Understand your body composition and learn more about your health and fitness baseline.",
+            keywords: "body composition"
         },
 
-        STRENGTH: {
-            id: "STRENGTH",
-            title: "STRENGTH",
-            programmes: ["STRENGTH 1.0", "STRENGTH 2.0"],
+        STRENGTH_2: {
+            id: "STRENGTH_2",
+            title: "STRENGTH 2 Assessment",
+            programmes: ["STRENGTH 2 Assessment"],
             description:
-                "Build muscle, develop strength and improve your physical fitness.",
-            keywords: ["strength"],
-            searchKeywords: "strength"
+                "Learn more about your strength and mobility through a physical assessment.",
+            keywords: "strength 2 assessment"
         },
 
-        PERFORM: {
-            id: "PERFORM",
-            title: "PERFORM",
-            programmes: ["PERFORM 1.0", "PERFORM 2.0"],
+        PERFORM_2: {
+            id: "PERFORM_2",
+            title: "PERFORM 2 Assessment",
+            programmes: ["PERFORM 2 Assessment"],
             description:
-                "Explore high-intensity interval training and challenging workouts.",
-            keywords: ["perform"],
-            searchKeywords: "perform"
+                "Learn more about your sports performance and physical capabilities.",
+            keywords: "perform 2 assessment"
         }
     };
 
@@ -64,48 +63,59 @@ window.EasyFindData = (() => {
             id: "senior",
             question: "Are you a senior?",
             description:
-                "We can recommend programmes that support your fitness journey.",
-            yesRecommendation: "CALM",
-            noRecommendation: null
+                "Find exercise programmes that support your fitness journey."
         },
         {
             id: "body",
             question: "Would you like to learn more about your body?",
             description:
-                "Discover your body composition and understand your health baseline.",
-            yesRecommendation: "BODY_COMPOSITION",
-            noRecommendation: null
-        },
-        {
-            id: "strength",
-            question: "Would you like to build muscle and improve your strength?",
-            description:
-                "Develop your strength through structured exercise programmes.",
-            yesRecommendation: "STRENGTH",
-            noRecommendation: null
-        },
-        {
-            id: "hiit",
-            question: "Would you like to try high-intensity interval training?",
-            description:
-                "Explore more challenging workouts to push your fitness.",
-            yesRecommendation: "PERFORM",
-            noRecommendation: null
+                "Discover more about your body and understand your physical capabilities."
         }
     ];
+
+    const BODY_FOLLOW_UP = {
+        question: "What would you like to learn more about?",
+        description:
+            "Choose the area that interests you most.",
+        options: [
+            {
+                id: "bodyComposition",
+                title: "Body composition",
+                description:
+                    "Understand your body composition and health baseline.",
+                recommendation: "BODY_COMPOSITION"
+            },
+            {
+                id: "strengthMobility",
+                title: "Strength and mobility",
+                description:
+                    "Learn more about your strength and mobility.",
+                recommendation: "STRENGTH_2"
+            },
+            {
+                id: "sportsPerformance",
+                title: "Sports performance",
+                description:
+                    "Find out more about your sports performance.",
+                recommendation: "PERFORM_2"
+            }
+        ]
+    };
 
     const CONFIG = {
         DATA_ENDPOINT: "",
         MAX_DATA_AGE_SECONDS: 60,
         TIME_ZONE: "Asia/Singapore",
-        POSTAL_CODE: "469662",
-        ACTIVESG_BASE_URL: "https://activesg.gov.sg/programmes"
+        ACTIVESG_BASE_URL: "https://activesg.gov.sg/programmes",
+        ACTIVITY_ID: "QUgkH9BeTmgcWHQAWzm56"
     };
 
     return {
         LOCATIONS,
         RECOMMENDATIONS,
         QUESTIONS,
+        BODY_FOLLOW_UP,
         CONFIG
     };
+
 })();
