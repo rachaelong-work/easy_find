@@ -1,95 +1,61 @@
 
 /* =========================================================
    EASYFIND - PROGRAMME MATCHER
-   Determines the highest-priority recommendation.
 ========================================================= */
 
 window.EasyFindMatcher = (() => {
-    const { QUESTIONS, RECOMMENDATIONS } = window.EasyFindData;
 
-    function getRecommendation(answers) {
-        if (!answers || typeof answers !== "object") {
-            return null;
-        }
+    const {
+        RECOMMENDATIONS,
+        CONFIG,
+        LOCATIONS
+    } = window.EasyFindData;
 
-        // Priority 1: Senior -> CALM
-        if (answers.senior === true) {
-            return RECOMMENDATIONS.CALM;
-        }
-
-        // Priority 2: Body Composition
-        if (answers.body === true) {
-            return RECOMMENDATIONS.BODY_COMPOSITION;
-        }
-
-        // Priority 3: Strength
-        if (answers.strength === true) {
-            return RECOMMENDATIONS.STRENGTH;
-        }
-
-        // Priority 4: HIIT
-        if (answers.hiit === true) {
-            return RECOMMENDATIONS.PERFORM;
-        }
-
-        return null;
+    function getRecommendation(recommendationId) {
+        return RECOMMENDATIONS[recommendationId] || null;
     }
 
-    function getNextQuestion(answers) {
-        // Seniors receive CALM as the highest-priority recommendation.
-        if (answers.senior === true) {
-            return null;
-        }
-
-        // Check the remaining questions in priority order.
-        const remainingQuestions = QUESTIONS.filter(question => {
-            return answers[question.id] === undefined;
-        });
-
-        return remainingQuestions[0] || null;
+    function getSeniorRecommendation(answer) {
+        return answer === true
+            ? RECOMMENDATIONS.CALM
+            : null;
     }
 
-    function getSearchUrl(recommendation, location) {
-        const params = new URLSearchParams({
-            "activity-ids": "QUgkH9BeTmgcWHQAWzm56",
-            keywords: recommendation.searchKeywords,
-            "postal-code": location === "OTH"
-                ? "528523"
-                : "469662"
-        });
+    function getBodyRecommendation(optionId) {
 
-        return `${window.EasyFindData.CONFIG.ACTIVESG_BASE_URL}?${params}`;
+        const recommendationMap = {
+            bodyComposition: "BODY_COMPOSITION",
+            strengthMobility: "STRENGTH_2",
+            sportsPerformance: "PERFORM_2"
+        };
+
+        const recommendationId = recommendationMap[optionId];
+
+        return recommendationId
+            ? RECOMMENDATIONS[recommendationId]
+            : null;
     }
 
-    function normalise(value) {
-        return String(value || "")
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, " ")
-            .trim();
-    }
+    function getSearchUrl(recommendation, locationId) {
 
-    function matchesRecommendation(programme, recommendation) {
-        if (!programme || !recommendation) {
-            return false;
-        }
-
-        const name = normalise(
-            programme.name || programme.title || programme.programmeName
+        const location = LOCATIONS.find(
+            item => item.id === locationId
         );
 
-        return recommendation.programmes.some(programmeName => {
-            const target = normalise(programmeName);
-
-            return name === target ||
-                name.includes(target);
+        const params = new URLSearchParams({
+            "activity-ids": CONFIG.ACTIVITY_ID,
+            keywords: recommendation.keywords,
+            "postal-code": location?.postalCode || ""
         });
+
+        return `${CONFIG.ACTIVESG_BASE_URL}?${params.toString()}`;
     }
 
     return {
         getRecommendation,
-        getNextQuestion,
-        getSearchUrl,
-        normalise,
-        matchesRecommendation
+        getSeniorRecommendation,
+        getBodyRecommendation,
+        getSearchUrl
     };
+
 })();
