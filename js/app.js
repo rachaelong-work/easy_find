@@ -417,175 +417,105 @@
     // 12. MANUAL STRENGTH AVAILABILITY CHECK
     // =====================================================
 
-    function showStrengthAvailabilityCheck() {
 
-        state.currentStep = "checkingAvailability";
+function showStrengthAvailabilityCheck() {
 
+    state.currentStep = "checkingAvailability";
 
-        const location = Data.LOCATIONS.find(
+    const location = Data.LOCATIONS.find(
+        item => item.id === state.selectedLocation
+    );
 
-            item => item.id === state.selectedLocation
+    if (!location) {
+        console.error("Selected location could not be found.");
+        showLocation();
+        return;
+    }
 
-        );
+    const searchUrl = Matcher.getSearchUrl(
+        state.recommendation,
+        state.selectedLocation
+    );
 
+    // Render manual availability confirmation screen.
+    UI.renderChoiceScreen(
+        "Check programme availability",
+        "Please check the ActiveSG listings for " +
+            location.name +
+            ". Are either of the recommended strength programmes available?",
+        [
+            {
+                id: "available",
+                title: "Yes, at least one is available",
+                description:
+                    "I found STRENGTH 1 or STRENGTH 2: FOUNDATION STRENGTH."
+            },
+            {
+                id: "none",
+                title: "Neither programme is available",
+                description:
+                    "I could not find either recommended strength programme."
+            }
+        ],
+        {
+            select(optionId) {
 
-        if (!location) {
-
-            console.error(
-                "Selected location could not be found."
-            );
-
-            showLocation();
-
-            return;
-
-        }
-
-
-        const searchUrl = Matcher.getSearchUrl(
-
-            state.recommendation,
-
-            state.selectedLocation
-
-        );
-
-
-        // Render the manual confirmation screen.
-
-         UI.renderChoiceScreen(
-         
-             "Check programme availability",
-         
-             `Please check the ActiveSG listings for ${location.name}. Are either of the recommended strength programmes available?`,
-         
-             [
-                {
-
-                    id: "available",
-
-                    title: "Yes, at least one is available",
-
-                    description:
-                        "I found STRENGTH 1 or STRENGTH 2: FOUNDATION STRENGTH."
-
-                },
-
-                {
-
-                    id: "none",
-
-                    title: "Neither programme is available",
-
-                    description:
-                        "I could not find either recommended strength programme."
-
+                if (optionId === "available") {
+                    displayRecommendation();
+                    return;
                 }
 
-            ],
+                if (optionId === "none") {
+                    showFullyBooked();
+                }
+            },
 
-            {
+            back: showGroupOptions,
+            restart
+        }
+    );
 
-                select(optionId) {
+    // Find application screen.
+    const screen = document.getElementById("screen");
 
-                    if (optionId === "available") {
+    if (!screen) {
+        console.error("Application screen could not be found.");
+        return;
+    }
 
-                        displayRecommendation();
+    // Create ActiveSG search button.
+    const searchButton = document.createElement("button");
 
-                        return;
+    searchButton.type = "button";
+    searchButton.className = "primary-button";
+    searchButton.textContent = "Open ActiveSG to check";
 
-                    }
+    searchButton.addEventListener("click", () => {
+        window.open(
+            searchUrl,
+            "_blank",
+            "noopener,noreferrer"
+        );
+    });
 
+    // Insert button before the availability options.
+    const choiceContainer = screen.querySelector(
+        ".follow-up-options"
+    );
 
-                    if (optionId === "none") {
+    if (choiceContainer && choiceContainer.parentNode) {
 
-                        showFullyBooked();
-
-                    }
-
-                },
-
-
-                back: showGroupOptions,
-
-                restart
-
-            }
-
+        choiceContainer.parentNode.insertBefore(
+            searchButton,
+            choiceContainer
         );
 
+    } else {
 
-        // Create ActiveSG search button.
-
-        const screen = document.getElementById("screen");
-
-
-        if (!screen) {
-
-            console.error(
-                "Application screen could not be found."
-            );
-
-            return;
-
-        }
-
-
-        const searchButton = document.createElement("button");
-
-        searchButton.type = "button";
-
-        searchButton.className = "primary-button";
-
-        searchButton.textContent =
-            "Open ActiveSG to check";
-
-
-        searchButton.addEventListener("click", () => {
-
-            window.open(
-
-                searchUrl,
-
-                "_blank",
-
-                "noopener,noreferrer"
-
-            );
-
-        });
-
-
-        // Insert button before the availability options.
-        // Use the actual parent of the options container.
-
-        const choiceContainer = screen.querySelector(
-            ".follow-up-options"
-        );
-
-
-        if (
-            choiceContainer &&
-            choiceContainer.parentNode
-        ) {
-
-            choiceContainer.parentNode.insertBefore(
-
-                searchButton,
-
-                choiceContainer
-
-            );
-
-        }
-
-        else {
-
-            screen.appendChild(searchButton);
-
-        }
+        screen.appendChild(searchButton);
 
     }
+}
 
 
     // =====================================================
