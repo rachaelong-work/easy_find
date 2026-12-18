@@ -268,60 +268,69 @@ window.EasyFindUI = (() => {
             createElement("p", "", recommendation.description)
         );
 
-        // Display all matching programme names
-        const programmeList = createElement(
-            "div",
-            "programme-list"
-        );
 
-        recommendation.programmes.forEach(programme => {
+// Fully booked screen
+function renderFullyBooked(programmeName, actions) {
 
-            programmeList.appendChild(
-                createElement("p", "programme-option", programme)
-            );
+    clearScreen();
 
-        });
+    const container = createElement(
+        "section",
+        "results-screen fully-booked-screen"
+    );
 
-        card.appendChild(programmeList);
+    container.appendChild(
+        createElement("p", "eyebrow", "CLASS AVAILABILITY")
+    );
 
-        card.appendChild(
-            createElement(
-                "p",
-                "venue-label",
-                `Preferred venue: ${location.name}`
-            )
-        );
+    container.appendChild(
+        createElement("h2", "", "Programmes Fully Booked")
+    );
 
-        container.appendChild(card);
+    container.appendChild(
+        createElement(
+            "p",
+            "intro-text",
+            `Sorry! There are currently no available sessions listed for ${programmeName} at your selected venue.`
+        )
+    );
 
-        container.appendChild(
-            createElement(
-                "p",
-                "availability-note",
-                "Check the official ActiveSG listing for available sessions, schedules, fees and registration details."
-            )
-        );
+    container.appendChild(
+        createElement(
+            "p",
+            "availability-note",
+            "Please check again later for new class schedules and registration opportunities."
+        )
+    );
 
-        container.appendChild(
-            createButton(
-                `Search ActiveSG: ${recommendation.title}`,
-                () => actions.openSearch(searchUrl),
-                "primary-button"
-            )
-        );
+    container.appendChild(
+        createButton(
+            "Search other ActiveSG programmes",
+            actions.openSearch,
+            "primary-button"
+        )
+    );
 
-        container.appendChild(
-            createButton(
-                "Start again",
-                actions.restart,
-                "secondary-button"
-            )
-        );
+    container.appendChild(
+        createButton(
+            "Start again",
+            actions.restart,
+            "secondary-button"
+        )
+    );
 
-        screen.appendChild(container);
+    screen.appendChild(container);
+}
 
-    }
-
+       return {
+    renderWelcome,
+    renderLocation,
+    renderQuestion,
+    renderChoiceScreen,
+    renderRecommendation,
+    renderNoRecommendation,
+    renderFullyBooked
+};
     // No recommendation
     function renderNoRecommendation(actions) {
 
