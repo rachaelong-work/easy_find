@@ -4,10 +4,7 @@
 
 <head>
 
-    <!-- =====================================
-         1. DOCUMENT CONFIGURATION
-    ====================================== -->
-
+    <!-- Document configuration -->
     <meta charset="UTF-8">
 
     <meta
@@ -17,7 +14,7 @@
 
     <meta
         name="description"
-        content="Find Active Health classes and programmes at Heartbeat@Bedok and Our Tampines Hub with ActiveSG EasyFind."
+        content="Find Active Health classes at Heartbeat@Bedok and Our Tampines Hub using ActiveSG EasyFind."
     >
 
     <meta
@@ -28,113 +25,70 @@
     <title>ActiveSG EasyFind | Class Finder</title>
 
 
-    <!-- =====================================
-         2. FAVICON
-    ====================================== -->
-
+    <!-- Favicon -->
     <link
         rel="icon"
-        href="data:,"
+        type="image/svg+xml"
+        href="./assets/favicon.svg"
     >
 
 
-    <!-- =====================================
-         3. STYLESHEETS
-    ====================================== -->
-
+    <!-- Stylesheet -->
     <link
         rel="stylesheet"
         href="./style.css"
     >
 
 
-    <!-- =====================================
-         4. APPLICATION SCRIPT
-    ====================================== -->
-
-    <script
-        src="./script.js"
-        defer
-    ></script>
+    <!-- Application scripts -->
+    <script src="./js/programme-data.js" defer></script>
+    <script src="./js/programme-matcher.js" defer></script>
+    <script src="./js/programme-service.js" defer></script>
+    <script src="./js/ui-renderer.js" defer></script>
+    <script src="./js/app.js" defer></script>
 
 </head>
 
 
 <body>
 
-    <!-- =====================================
-         5. APPLICATION CONTAINER
-    ====================================== -->
+    <div id="app" class="app-container">
 
-    <div
-        id="app"
-        class="app-container"
-    >
+        <!-- Website header -->
+        <header class="site-header">
 
+            <a
+                href="./"
+                class="brand"
+                aria-label="ActiveSG EasyFind home"
+            >
 
-        <!-- =====================================
-             6. WEBSITE HEADER
-        ====================================== -->
+                <span class="brand-mark">E</span>
 
-        <header
-            id="site-header"
-            class="site-header"
-        >
+                <span class="brand-text">
+                    <strong>ActiveSG</strong>
+                    <small>EASYFIND</small>
+                </span>
 
-            <div class="header-content">
+            </a>
 
-                <p class="prototype-label">
-                    Unofficial Prototype
-                </p>
-
-                <h1 class="site-title">
-                    ActiveSG EasyFind
-                </h1>
-
-                <p class="site-description">
-                    Your Active Health programme finder
-                </p>
-
-            </div>
+            <span class="prototype-label">
+                Unofficial Prototype
+            </span>
 
         </header>
 
 
-        <!-- =====================================
-             7. DYNAMIC APPLICATION SCREEN
-        ====================================== -->
-
-        <main
-            id="main-content"
-            class="main-content"
-        >
+        <!-- Main application -->
+        <main id="main-content">
 
             <section
                 id="screen"
                 class="application-screen"
-                aria-label="Programme finder"
+                aria-label="ActiveSG programme finder"
                 aria-live="polite"
                 aria-atomic="false"
             >
-
-                <!--
-                    JavaScript dynamically renders:
-
-                    STEP 1:
-                    Welcome screen
-
-                    STEP 2:
-                    Exercise location selection
-
-                    STEP 3:
-                    Class category selection
-                    or class name search
-
-                    STEP 4:
-                    Matching class results
-                    or official ActiveSG links
-
-                -->
 
                 <p class="loading-message">
                     Loading ActiveSG EasyFind...
@@ -145,14 +99,8 @@
         </main>
 
 
-        <!-- =====================================
-             8. WEBSITE FOOTER
-        ====================================== -->
-
-        <footer
-            id="site-footer"
-            class="site-footer"
-        >
+        <!-- Website footer -->
+        <footer class="site-footer">
 
             <p>
                 <strong>ActiveSG EasyFind</strong>
@@ -164,14 +112,13 @@
             </p>
 
             <p class="footer-disclaimer">
-                Programme availability and registration
-                details are subject to change.
+                Programme availability, schedules and
+                registration details are subject to change.
                 Please verify all information on the
                 official ActiveSG website.
             </p>
 
         </footer>
-
 
     </div>
 
