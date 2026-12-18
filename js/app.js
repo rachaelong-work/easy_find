@@ -567,29 +567,24 @@
         });
 
 
-        // Place the button before the answer options.
+ // Place the ActiveSG search button safely.
 
-        const choiceContainer = screen.querySelector(
-            ".follow-up-options"
-        );
+const choiceContainer = screen.querySelector(
+    ".follow-up-options"
+);
 
+if (choiceContainer && choiceContainer.parentNode) {
 
-        if (choiceContainer) {
+    choiceContainer.parentNode.insertBefore(
+        searchButton,
+        choiceContainer
+    );
 
-            screen.insertBefore(
-                searchButton,
-                choiceContainer
-            );
+} else {
 
-        }
+    screen.appendChild(searchButton);
 
-        else {
-
-            screen.appendChild(searchButton);
-
-        }
-
-    }
+}
 
 
     // =====================================================
