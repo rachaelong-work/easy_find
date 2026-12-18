@@ -20,7 +20,9 @@ window.EasyFindData = (() => {
         }
     ];
 
+    // All available recommendations
     const RECOMMENDATIONS = {
+
         CALM: {
             id: "CALM",
             title: "CALM",
@@ -39,8 +41,8 @@ window.EasyFindData = (() => {
             keywords: "body composition"
         },
 
-        STRENGTH_2: {
-            id: "STRENGTH_2",
+        STRENGTH_2_ASSESSMENT: {
+            id: "STRENGTH_2_ASSESSMENT",
             title: "STRENGTH 2 Assessment",
             programmes: ["STRENGTH 2 Assessment"],
             description:
@@ -48,8 +50,8 @@ window.EasyFindData = (() => {
             keywords: "strength 2 assessment"
         },
 
-        PERFORM_2: {
-            id: "PERFORM_2",
+        PERFORM_2_ASSESSMENT: {
+            id: "PERFORM_2_ASSESSMENT",
             title: "PERFORM 2 Assessment",
             programmes: ["PERFORM 2 Assessment"],
             description:
@@ -57,70 +59,89 @@ window.EasyFindData = (() => {
             keywords: "perform 2 assessment"
         },
 
-        STRENGTH_PROGRAMMES: {
-            id: "STRENGTH_PROGRAMMES",
-            title: "Strength Training Programmes",
+        STRENGTH_CLASSES: {
+            id: "STRENGTH_CLASSES",
+            title: "Strength Training Classes",
             programmes: [
                 "STRENGTH 1",
                 "STRENGTH 2",
                 "Foundation Strength"
             ],
             description:
-                "Build muscle, develop strength and improve your physical fitness through structured strength programmes.",
+                "Build muscle and improve your strength through structured group exercise classes.",
             keywords: "strength"
+        },
+
+        PERFORM_CLASSES: {
+            id: "PERFORM_CLASSES",
+            title: "High-Intensity Interval Training",
+            programmes: [
+                "PERFORM 1",
+                "PERFORM 2"
+            ],
+            description:
+                "Challenge yourself with high-intensity interval training and improve your fitness through structured group exercise classes.",
+            keywords: "perform"
         }
     };
 
-    const QUESTIONS = [
-        {
-            id: "senior",
+    // Main questionnaire
+    const QUESTIONS = {
+        senior: {
             question: "Are you a senior?",
             description:
                 "Find exercise programmes that support your fitness journey."
         },
-        {
-            id: "body",
-            question: "Would you like to learn more about your body?",
+
+        interest: {
+            question: "What are you interested in?",
             description:
-                "Discover more about your body and understand your physical capabilities."
+                "Choose whether you would like to understand your fitness better or join a group exercise class."
+        }
+    };
+
+    // Assessment options
+    const ASSESSMENT_OPTIONS = [
+        {
+            id: "bodyComposition",
+            title: "Body Composition Assessment",
+            description:
+                "Understand your body composition and health baseline.",
+            recommendation: "BODY_COMPOSITION"
+        },
+        {
+            id: "strengthAssessment",
+            title: "Strength and Mobility",
+            description:
+                "Learn more about your strength and mobility.",
+            recommendation: "STRENGTH_2_ASSESSMENT"
+        },
+        {
+            id: "performanceAssessment",
+            title: "Sports Performance",
+            description:
+                "Find out more about your sports performance.",
+            recommendation: "PERFORM_2_ASSESSMENT"
         }
     ];
 
-    const BODY_FOLLOW_UP = {
-        question: "What would you like to learn more about?",
-        description:
-            "Choose the area that interests you most.",
-        options: [
-            {
-                id: "bodyComposition",
-                title: "Body composition",
-                description:
-                    "Understand your body composition and health baseline.",
-                recommendation: "BODY_COMPOSITION"
-            },
-            {
-                id: "strengthMobility",
-                title: "Strength and mobility",
-                description:
-                    "Learn more about your strength and mobility.",
-                recommendation: "STRENGTH_2"
-            },
-            {
-                id: "sportsPerformance",
-                title: "Sports performance",
-                description:
-                    "Find out more about your sports performance.",
-                recommendation: "PERFORM_2"
-            },
-            {
-                id: "buildMuscle",
-                title: "I want to build muscle",
-                description:
-                    "Develop your strength and build muscle through structured exercise programmes.",
-                recommendation: "STRENGTH_PROGRAMMES"
-            }
-        ]
-    };
+    // Group exercise class options
+    const GROUP_CLASS_OPTIONS = [
+        {
+            id: "buildMuscle",
+            title: "I want to build muscle",
+            description:
+                "Build muscle and improve your strength.",
+            recommendation: "STRENGTH_CLASSES"
+        },
+        {
+            id: "hiit",
+            title: "High-Intensity Interval Training",
+            description:
+                "Take on more challenging workouts and improve your fitness.",
+            recommendation: "PERFORM_CLASSES"
+        }
+    ];
 
     const CONFIG = {
         DATA_ENDPOINT: "",
@@ -134,7 +155,8 @@ window.EasyFindData = (() => {
         LOCATIONS,
         RECOMMENDATIONS,
         QUESTIONS,
-        BODY_FOLLOW_UP,
+        ASSESSMENT_OPTIONS,
+        GROUP_CLASS_OPTIONS,
         CONFIG
     };
 
