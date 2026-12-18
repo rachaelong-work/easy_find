@@ -1157,3 +1157,38 @@ input:focus-visible {
     }
 
 }
+
+
+/* ==========================================
+   SEARCH INPUT AND CLEAR BUTTON
+========================================== */
+
+.search-input-group {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.search-input-group input {
+    flex: 1;
+    min-width: 0;
+}
+
+.clear-search-button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    min-height: 49px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.clear-search-button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
