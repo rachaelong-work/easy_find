@@ -1,4 +1,3 @@
-<!doctype html>
 
 <!DOCTYPE html>
 <html lang="en-SG">
@@ -6,7 +5,7 @@
 <head>
 
     <!-- =====================================
-         1. DOCUMENT METADATA
+         1. DOCUMENT CONFIGURATION
     ====================================== -->
 
     <meta charset="UTF-8">
@@ -18,7 +17,7 @@
 
     <meta
         name="description"
-        content="ActiveSG EasyFind helps participants discover Active Health programmes based on their health and fitness goals."
+        content="Find Active Health classes and programmes at Heartbeat@Bedok and Our Tampines Hub with ActiveSG EasyFind."
     >
 
     <meta
@@ -26,11 +25,11 @@
         content="#a90d3b"
     >
 
-    <title>ActiveSG EasyFind | Programme Finder</title>
+    <title>ActiveSG EasyFind | Class Finder</title>
 
 
     <!-- =====================================
-         2. WEBSITE ICON
+         2. FAVICON
     ====================================== -->
 
     <link
@@ -45,16 +44,16 @@
 
     <link
         rel="stylesheet"
-        href="style.css"
+        href="./style.css"
     >
 
 
     <!-- =====================================
-         4. JAVASCRIPT
+         4. APPLICATION SCRIPT
     ====================================== -->
 
     <script
-        src="script.js"
+        src="./script.js"
         defer
     ></script>
 
@@ -64,11 +63,11 @@
 <body>
 
     <!-- =====================================
-         5. MAIN APPLICATION CONTAINER
+         5. APPLICATION CONTAINER
     ====================================== -->
 
-    <main
-        id="main-content"
+    <div
+        id="app"
         class="app-container"
     >
 
@@ -88,7 +87,7 @@
                     Unofficial Prototype
                 </p>
 
-                <h1 id="heading">
+                <h1 class="site-title">
                     ActiveSG EasyFind
                 </h1>
 
@@ -102,26 +101,48 @@
 
 
         <!-- =====================================
-             7. MAIN APPLICATION SCREEN
+             7. DYNAMIC APPLICATION SCREEN
         ====================================== -->
 
-        <section
-            id="screen"
-            class="application-screen"
-            aria-labelledby="heading"
-            aria-live="polite"
-            aria-atomic="false"
+        <main
+            id="main-content"
+            class="main-content"
         >
 
-            <!--
-                JavaScript dynamically renders:
+            <section
+                id="screen"
+                class="application-screen"
+                aria-label="Programme finder"
+                aria-live="polite"
+                aria-atomic="false"
+            >
 
-                1. Welcome screen
-                2. Participant questionnaire
-                3. Programme recommendation
-            -->
+                <!--
+                    JavaScript dynamically renders:
 
-        </section>
+                    STEP 1:
+                    Welcome screen
+
+                    STEP 2:
+                    Exercise location selection
+
+                    STEP 3:
+                    Class category selection
+                    or class name search
+
+                    STEP 4:
+                    Matching class results
+                    or official ActiveSG links
+
+                -->
+
+                <p class="loading-message">
+                    Loading ActiveSG EasyFind...
+                </p>
+
+            </section>
+
+        </main>
 
 
         <!-- =====================================
@@ -134,20 +155,25 @@
         >
 
             <p>
+                <strong>ActiveSG EasyFind</strong>
+            </p>
+
+            <p>
                 Public programme information only.
                 Registration takes place on ActiveSG.
             </p>
 
             <p class="footer-disclaimer">
-                Programme recommendations are provided
-                for general guidance and do not constitute
-                medical advice or confirmation of eligibility.
+                Programme availability and registration
+                details are subject to change.
+                Please verify all information on the
+                official ActiveSG website.
             </p>
 
         </footer>
 
 
-    </main>
+    </div>
 
 </body>
 
