@@ -1,4 +1,4 @@
-
+```javascript
 /* =========================================================
    ACTIVE SG EASYFIND
    APPLICATION CONTROLLER
@@ -9,6 +9,9 @@
    3. Store the user's selections.
    4. Display programme recommendations.
    5. Handle manual ActiveSG availability confirmation.
+
+   Availability checking is manual because EasyFind
+   currently has no external availability data source.
 ========================================================= */
 
 (() => {
@@ -24,8 +27,6 @@
     const Matcher = window.EasyFindMatcher;
     const UI = window.EasyFindUI;
 
-
-    // Check that all required modules are available.
 
     if (!Data || !Matcher || !UI) {
 
@@ -111,8 +112,6 @@
 
             {
 
-                // Select preferred venue.
-
                 select(id) {
 
                     state.selectedLocation = id;
@@ -121,8 +120,6 @@
 
                 },
 
-
-                // Continue to next question.
 
                 continue() {
 
@@ -140,8 +137,6 @@
 
                 },
 
-
-                // Return to welcome screen.
 
                 back() {
 
@@ -173,8 +168,6 @@
 
                 answer(answer) {
 
-                    // Senior recommendation.
-
                     if (answer === true) {
 
                         state.recommendation =
@@ -186,8 +179,6 @@
 
                     }
 
-
-                    // Non-senior users continue.
 
                     showInterestOptions();
 
@@ -401,7 +392,8 @@
         }
 
 
-        // Strength group requires availability confirmation.
+        // Strength group recommendations require
+        // manual availability confirmation.
 
         if (
             requiresManualAvailabilityCheck(
@@ -415,8 +407,6 @@
 
         }
 
-
-        // Other recommendations display normally.
 
         displayRecommendation();
 
@@ -461,7 +451,7 @@
         );
 
 
-        // Render the availability confirmation screen.
+        // Render the manual confirmation screen.
 
         UI.renderChoiceScreen(
 
@@ -526,7 +516,7 @@
         );
 
 
-        // Add ActiveSG search button.
+        // Create ActiveSG search button.
 
         const screen = document.getElementById("screen");
 
@@ -567,24 +557,36 @@
         });
 
 
- // Place the ActiveSG search button safely.
+        // Insert button before the availability options.
+        // Use the actual parent of the options container.
 
-const choiceContainer = screen.querySelector(
-    ".follow-up-options"
-);
+        const choiceContainer = screen.querySelector(
+            ".follow-up-options"
+        );
 
-if (choiceContainer && choiceContainer.parentNode) {
 
-    choiceContainer.parentNode.insertBefore(
-        searchButton,
-        choiceContainer
-    );
+        if (
+            choiceContainer &&
+            choiceContainer.parentNode
+        ) {
 
-} else {
+            choiceContainer.parentNode.insertBefore(
 
-    screen.appendChild(searchButton);
+                searchButton,
 
-}
+                choiceContainer
+
+            );
+
+        }
+
+        else {
+
+            screen.appendChild(searchButton);
+
+        }
+
+    }
 
 
     // =====================================================
@@ -660,7 +662,7 @@ if (choiceContainer && choiceContainer.parentNode) {
 
 
     // =====================================================
-    // 14. FULLY BOOKED / UNAVAILABLE SCREEN
+    // 14. RECOMMENDED PROGRAMMES UNAVAILABLE
     // =====================================================
 
     function showFullyBooked() {
@@ -810,3 +812,4 @@ if (choiceContainer && choiceContainer.parentNode) {
 
 
 })();
+```
