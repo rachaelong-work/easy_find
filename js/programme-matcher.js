@@ -11,32 +11,54 @@ window.EasyFindMatcher = (() => {
         LOCATIONS
     } = window.EasyFindData;
 
+    // Retrieve recommendation using its ID
     function getRecommendation(recommendationId) {
+
         return RECOMMENDATIONS[recommendationId] || null;
+
     }
 
+    // Senior recommendation
     function getSeniorRecommendation(answer) {
-        return answer === true
-            ? RECOMMENDATIONS.CALM
-            : null;
+
+        if (answer === true) {
+            return RECOMMENDATIONS.CALM;
+        }
+
+        return null;
+
     }
 
-    function getBodyRecommendation(optionId) {
+    // Assessment recommendation
+    function getAssessmentRecommendation(optionId) {
 
         const recommendationMap = {
             bodyComposition: "BODY_COMPOSITION",
-            strengthMobility: "STRENGTH_2",
-            sportsPerformance: "PERFORM_2",
-            buildMuscle: "STRENGTH_PROGRAMMES"
+            strengthAssessment: "STRENGTH_2_ASSESSMENT",
+            performanceAssessment: "PERFORM_2_ASSESSMENT"
         };
 
         const recommendationId = recommendationMap[optionId];
 
-        return recommendationId
-            ? RECOMMENDATIONS[recommendationId]
-            : null;
+        return getRecommendation(recommendationId);
+
     }
 
+    // Group exercise recommendation
+    function getGroupRecommendation(optionId) {
+
+        const recommendationMap = {
+            buildMuscle: "STRENGTH_CLASSES",
+            hiit: "PERFORM_CLASSES"
+        };
+
+        const recommendationId = recommendationMap[optionId];
+
+        return getRecommendation(recommendationId);
+
+    }
+
+    // Generate ActiveSG search URL
     function getSearchUrl(recommendation, locationId) {
 
         const location = LOCATIONS.find(
@@ -50,12 +72,14 @@ window.EasyFindMatcher = (() => {
         });
 
         return `${CONFIG.ACTIVESG_BASE_URL}?${params.toString()}`;
+
     }
 
     return {
         getRecommendation,
         getSeniorRecommendation,
-        getBodyRecommendation,
+        getAssessmentRecommendation,
+        getGroupRecommendation,
         getSearchUrl
     };
 
