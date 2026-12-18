@@ -40,6 +40,7 @@ window.EasyFindUI = (() => {
         return button;
     }
 
+    // Welcome screen
     function renderWelcome(onStart) {
 
         clearScreen();
@@ -67,8 +68,10 @@ window.EasyFindUI = (() => {
         );
 
         screen.appendChild(container);
+
     }
 
+    // Location selection
     function renderLocation(locations, selectedLocation, actions) {
 
         clearScreen();
@@ -104,6 +107,7 @@ window.EasyFindUI = (() => {
             }
 
             container.appendChild(button);
+
         });
 
         container.appendChild(
@@ -115,37 +119,26 @@ window.EasyFindUI = (() => {
         );
 
         screen.appendChild(container);
+
     }
 
-    function renderQuestion(question, questionNumber, totalQuestions, actions) {
+    // Yes / No question screen
+    function renderQuestion(question, actions) {
 
         clearScreen();
 
         const container = createElement("section", "question-screen");
 
         container.appendChild(
-            createElement(
-                "p",
-                "progress-text",
-                `QUESTION ${questionNumber} OF ${totalQuestions}`
-            )
-        );
-
-        const progressTrack = createElement("div", "progress-track");
-        const progressBar = createElement("div", "progress-bar");
-
-        progressBar.style.width =
-            `${(questionNumber / totalQuestions) * 100}%`;
-
-        progressTrack.appendChild(progressBar);
-        container.appendChild(progressTrack);
-
-        container.appendChild(
             createElement("h2", "", question.question)
         );
 
         container.appendChild(
-            createElement("p", "question-description", question.description)
+            createElement(
+                "p",
+                "question-description",
+                question.description
+            )
         );
 
         const buttons = createElement("div", "answer-buttons");
@@ -177,28 +170,26 @@ window.EasyFindUI = (() => {
         );
 
         screen.appendChild(container);
+
     }
 
-    function renderBodyFollowUp(followUp, actions) {
+    // Assessment / group exercise selection
+    function renderChoiceScreen(title, description, options, actions) {
 
         clearScreen();
 
         const container = createElement("section", "question-screen");
 
         container.appendChild(
-            createElement("p", "eyebrow", "LET'S FIND YOUR ASSESSMENT")
+            createElement("p", "eyebrow", "FIND YOUR PROGRAMME")
         );
 
         container.appendChild(
-            createElement("h2", "", followUp.question)
+            createElement("h2", "", title)
         );
 
         container.appendChild(
-            createElement(
-                "p",
-                "question-description",
-                followUp.description
-            )
+            createElement("p", "question-description", description)
         );
 
         const optionsContainer = createElement(
@@ -206,7 +197,7 @@ window.EasyFindUI = (() => {
             "follow-up-options"
         );
 
-        followUp.options.forEach(option => {
+        options.forEach(option => {
 
             const button = createButton(
                 "",
@@ -227,6 +218,7 @@ window.EasyFindUI = (() => {
             );
 
             optionsContainer.appendChild(button);
+
         });
 
         container.appendChild(optionsContainer);
@@ -240,8 +232,10 @@ window.EasyFindUI = (() => {
         );
 
         screen.appendChild(container);
+
     }
 
+    // Recommendation screen
     function renderRecommendation(recommendation, location, searchUrl, actions) {
 
         clearScreen();
@@ -274,6 +268,22 @@ window.EasyFindUI = (() => {
             createElement("p", "", recommendation.description)
         );
 
+        // Display all matching programme names
+        const programmeList = createElement(
+            "div",
+            "programme-list"
+        );
+
+        recommendation.programmes.forEach(programme => {
+
+            programmeList.appendChild(
+                createElement("p", "programme-option", programme)
+            );
+
+        });
+
+        card.appendChild(programmeList);
+
         card.appendChild(
             createElement(
                 "p",
@@ -288,7 +298,7 @@ window.EasyFindUI = (() => {
             createElement(
                 "p",
                 "availability-note",
-                "Check the official ActiveSG listing for available sessions, schedules and registration details."
+                "Check the official ActiveSG listing for available sessions, schedules, fees and registration details."
             )
         );
 
@@ -309,8 +319,10 @@ window.EasyFindUI = (() => {
         );
 
         screen.appendChild(container);
+
     }
 
+    // No recommendation
     function renderNoRecommendation(actions) {
 
         clearScreen();
@@ -341,17 +353,22 @@ window.EasyFindUI = (() => {
         );
 
         container.appendChild(
-            createButton("Start again", actions.restart, "secondary-button")
+            createButton(
+                "Start again",
+                actions.restart,
+                "secondary-button"
+            )
         );
 
         screen.appendChild(container);
+
     }
 
     return {
         renderWelcome,
         renderLocation,
         renderQuestion,
-        renderBodyFollowUp,
+        renderChoiceScreen,
         renderRecommendation,
         renderNoRecommendation
     };
