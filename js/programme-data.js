@@ -55,6 +55,19 @@ window.EasyFindData = (() => {
             description:
                 "Learn more about your sports performance and physical capabilities.",
             keywords: "perform 2 assessment"
+        },
+
+        STRENGTH_PROGRAMMES: {
+            id: "STRENGTH_PROGRAMMES",
+            title: "Strength Training Programmes",
+            programmes: [
+                "STRENGTH 1",
+                "STRENGTH 2",
+                "Foundation Strength"
+            ],
+            description:
+                "Build muscle, develop strength and improve your physical fitness through structured strength programmes.",
+            keywords: "strength"
         }
     };
 
@@ -98,6 +111,13 @@ window.EasyFindData = (() => {
                 description:
                     "Find out more about your sports performance.",
                 recommendation: "PERFORM_2"
+            },
+            {
+                id: "buildMuscle",
+                title: "I want to build muscle",
+                description:
+                    "Develop your strength and build muscle through structured exercise programmes.",
+                recommendation: "STRENGTH_PROGRAMMES"
             }
         ]
     };
