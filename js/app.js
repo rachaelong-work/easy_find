@@ -1,532 +1,179 @@
 
-'use strict';
+/* =========================================================
+   EASYFIND - APPLICATION CONTROLLER
+========================================================= */
 
-/* ==========================================
-   ACTIVE SG EASYFIND
-   APPLICATION CONTROLLER
-========================================== */
-
-(function () {
-
-    const DATA = window.EasyFindData;
-
-    const MATCHER = window.EasyFindMatcher;
-
-    const SERVICE = window.EasyFindService;
-
+(() => {
+    const Data = window.EasyFindData;
+    const Matcher = window.EasyFindMatcher;
     const UI = window.EasyFindUI;
 
-
-    /* ======================================
-       1. APPLICATION STATE
-    ====================================== */
-
     const state = {
-
-        step: 0,
-
-        lab: null,
-
-        locationName: '',
-
-        category: null,
-
-        version: null,
-
-        term: '',
-
-        request: 0
-
+        answers: {},
+        currentQuestionIndex: 0,
+        recommendation: null,
+        selectedLocation: null
     };
 
-
-    const screen = document.querySelector('#screen');
-
-
-    /* ======================================
-       2. NAVIGATION
-    ====================================== */
-
-    function navigate(step) {
-
-        state.request++;
-
-        state.step = step;
-
-        render();
-
+    function resetState() {
+        state.answers = {};
+        state.currentQuestionIndex = 0;
+        state.recommendation = null;
+        state.selectedLocation = null;
     }
 
-
-    /* ======================================
-       3. RESET APPLICATION
-    ====================================== */
-
-    function resetApplication() {
-
-        state.lab = null;
-
-        state.locationName = '';
-
-        state.category = null;
-
-        state.version = null;
-
-        state.term = '';
-
-        navigate(0);
-
+    function start() {
+        resetState();
+        showLocation();
     }
 
+    function showLocation() {
+        UI.renderLocation(
+            Data.LOCATIONS,
+            state.selectedLocation,
+            {
+                select: id => {
+                    state.selectedLocation = id;
+                    showLocation();
+                },
 
-    /* ======================================
-       4. SELECT LOCATION
-    ====================================== */
+                continue: () => {
+                    if (!state.selectedLocation) {
+                        alert("Please select your preferred location.");
+                        return;
+                    }
 
-    function selectLocation(locationId) {
+                    showQuestion();
+                },
 
-        const location = DATA.LOCATIONS.find(
-
-            item => item.id === locationId
-
+                back: () => UI.renderWelcome(start)
+            }
         );
-
-
-        if (!location) return;
-
-
-        state.lab = location.id;
-
-        state.locationName = location.name;
-
-        navigate(2);
-
     }
 
+    function showQuestion() {
+        const questions = Data.QUESTIONS;
+        const question = questions[state.currentQuestionIndex];
 
-    /* ======================================
-       5. SELECT CATEGORY
-    ====================================== */
-
-    function selectCategory(categoryId, version = null) {
-
-        const category = MATCHER.getCategory(categoryId);
-
-
-        if (!category) return;
-
-
-        state.category = categoryId;
-
-        state.version = version;
-
-        navigate(3);
-
-    }
-
-
-    /* ======================================
-       6. SEARCH BY CLASS NAME
-    ====================================== */
-
-    function updateTerm(value) {
-
-        state.term = value;
-
-    }
-
-
-    function getSearchMatch() {
-
-        return MATCHER.identifyClass(state.term);
-
-    }
-
-
-    function isSearchValid() {
-
-        return getSearchMatch() !== null;
-
-    }
-
-
-    function getSearchHint() {
-
-        const match = getSearchMatch();
-
-
-        if (!match) {
-
-            return 'Try CALM, STRENGTH, PERFORM, MANAGE or Assessment.';
-
+        if (!question) {
+            showNoRecommendation();
+            return;
         }
 
-
-        const category = MATCHER.getCategory(
-
-            match.category
-
-        );
-
-
-        if (match.version) {
-
-            return `Recognised: ${match.category.toUpperCase()} ${match.version}.0`;
-
-        }
-
-
-        return `Recognised: ${category.name}`;
-
-    }
-
-
-    function searchClass() {
-
-        const match = getSearchMatch();
-
-
-        if (!match) return;
-
-
-        selectCategory(
-
-            match.category,
-
-            match.version
-
-        );
-
-    }
-
-
-    /* ======================================
-       7. BUILD SELECTION
-    ====================================== */
-
-    function getSelection() {
-
-        return {
-
-            lab: state.lab,
-
-            category: state.category,
-
-            version: state.version
-
-        };
-
-    }
-
-
-    /* ======================================
-       8. LOAD MATCHING CLASSES
-    ====================================== */
-
-    async function loadResults() {
-
-        const request = state.request;
-
-
-        UI.renderLoading(screen);
-
-
-        try {
-
-            const result = await SERVICE.findMatchingClasses(
-
-                getSelection()
-
-            );
-
-
-            // Ignore outdated requests
-
-            if (request !== state.request) {
-
-                return;
-
-            }
-
-
-            if (!result.connected) {
-
-                UI.renderResultHeading(screen, state);
-
-                UI.renderFallback(
-
-                    screen,
-
-                    state,
-
-                    SERVICE
-
-                );
-
-                return;
-
-            }
-
-
-            UI.renderResults(
-
-                screen,
-
-                state,
-
-                result.programmes,
-
-                SERVICE,
-
-                {
-
-                    register: registerProgramme
-
+        UI.renderQuestion(
+            question,
+            state.currentQuestionIndex + 1,
+            questions.length,
+            {
+                answer: handleAnswer,
+                back: goBack,
+                restart: () => {
+                    resetState();
+                    UI.renderWelcome(start);
                 }
-
-            );
-
-        }
-
-
-        catch (error) {
-
-            if (request !== state.request) {
-
-                return;
-
             }
-
-
-            console.error(
-
-                'Unable to load programme information:',
-
-                error
-
-            );
-
-
-            UI.renderResultHeading(screen, state);
-
-            UI.renderFallback(
-
-                screen,
-
-                state,
-
-                SERVICE
-
-            );
-
-        }
-
+        );
     }
 
+    function handleAnswer(answer) {
+        const question = Data.QUESTIONS[state.currentQuestionIndex];
 
-    /* ======================================
-       9. REGISTER FOR PROGRAMME
-    ====================================== */
+        state.answers[question.id] = answer;
 
-    async function registerProgramme(programme, button) {
+        // A Yes answer immediately checks for the highest-priority match.
+        if (answer === true) {
+            state.recommendation = Matcher.getRecommendation(state.answers);
 
-        if (button.disabled) return;
-
-
-        button.disabled = true;
-
-        button.textContent = 'Checking availability…';
-
-
-        try {
-
-            const result = await SERVICE.verifyProgramme(
-
-                programme,
-
-                getSelection()
-
-            );
-
-
-            if (result.verified) {
-
-                window.location.assign(result.url);
-
+            if (state.recommendation) {
+                showRecommendation();
                 return;
-
             }
-
-
-            button.disabled = false;
-
-            button.textContent = 'Class no longer verified';
-
-
-            alert(
-
-                result.reason ||
-
-                'This class is no longer available. Please try again.'
-
-            );
-
         }
 
-
-        catch (error) {
-
-            console.error(
-
-                'Registration verification failed:',
-
-                error
-
-            );
-
-
-            button.disabled = false;
-
-            button.textContent = 'Unable to verify. Try again.';
-
-
+        // Skip strength for seniors, as CALM is the priority recommendation.
+        if (question.id === "senior" && answer === true) {
+            showRecommendation();
+            return;
         }
 
+        state.currentQuestionIndex++;
+
+        if (state.currentQuestionIndex >= Data.QUESTIONS.length) {
+            showNoRecommendation();
+            return;
+        }
+
+        showQuestion();
     }
 
-
-    /* ======================================
-       10. RENDER APPLICATION
-    ====================================== */
-
-    function render() {
-
-        switch (state.step) {
-
-
-            // Welcome screen
-
-            case 0:
-
-                UI.renderWelcome(
-
-                    screen,
-
-                    {
-
-                        start: () => navigate(1)
-
-                    }
-
-                );
-
-                break;
-
-
-
-            // Location selection
-
-            case 1:
-
-                UI.renderLocations(
-
-                    screen,
-
-                    state,
-
-                    {
-
-                        selectLocation,
-
-                        back: () => navigate(0)
-
-                    }
-
-                );
-
-                break;
-
-
-
-            // Category selection
-
-            case 2:
-
-                UI.renderCategories(
-
-                    screen,
-
-                    state,
-
-                    {
-
-                        selectCategory,
-
-                        updateTerm,
-
-                        searchClass,
-
-                        isSearchValid,
-
-                        getSearchHint,
-
-                        back: () => navigate(1)
-
-                    }
-
-                );
-
-                break;
-
-
-
-            // Matching results
-
-            case 3:
-
-                loadResults();
-
-                break;
-
-
-
-            default:
-
-                resetApplication();
-
+    function goBack() {
+        if (state.currentQuestionIndex > 0) {
+            state.currentQuestionIndex--;
+            delete state.answers[
+                Data.QUESTIONS[state.currentQuestionIndex].id
+            ];
+        } else {
+            showLocation();
+            return;
         }
 
+        showQuestion();
     }
 
+    function showRecommendation() {
+        const recommendation =
+            state.recommendation ||
+            Matcher.getRecommendation(state.answers);
 
-    /* ======================================
-       11. INITIALISE APPLICATION
-    ====================================== */
+        if (!recommendation) {
+            showNoRecommendation();
+            return;
+        }
+
+        const location = Data.LOCATIONS.find(
+            item => item.id === state.selectedLocation
+        );
+
+        const searchUrl = Matcher.getSearchUrl(
+            recommendation,
+            state.selectedLocation
+        );
+
+        UI.renderRecommendation(
+            recommendation,
+            location,
+            searchUrl,
+            {
+                openSearch: url => window.open(
+                    url,
+                    "_blank",
+                    "noopener,noreferrer"
+                ),
+
+                restart: () => {
+                    resetState();
+                    UI.renderWelcome(start);
+                }
+            }
+        );
+    }
+
+    function showNoRecommendation() {
+        const location = Data.LOCATIONS.find(
+            item => item.id === state.selectedLocation
+        );
+
+        UI.renderNoRecommendation(location, {
+            restart: () => {
+                resetState();
+                UI.renderWelcome(start);
+            }
+        });
+    }
 
     function initialise() {
-
-        if (!screen) {
-
-            console.error(
-
-                'Application screen element not found.'
-
-            );
-
-            return;
-
-        }
-
-
-        render();
-
+        UI.renderWelcome(start);
     }
 
-
-    /* ======================================
-       12. START APPLICATION
-    ====================================== */
-
-    initialise();
-
+    document.addEventListener("DOMContentLoaded", initialise);
 })();
