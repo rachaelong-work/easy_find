@@ -26,7 +26,8 @@ window.EasyFindMatcher = (() => {
         const recommendationMap = {
             bodyComposition: "BODY_COMPOSITION",
             strengthMobility: "STRENGTH_2",
-            sportsPerformance: "PERFORM_2"
+            sportsPerformance: "PERFORM_2",
+            buildMuscle: "STRENGTH_PROGRAMMES"
         };
 
         const recommendationId = recommendationMap[optionId];
