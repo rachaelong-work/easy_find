@@ -3,15 +3,23 @@
    ACTIVE SG EASYFIND
    APPLICATION CONTROLLER
 
-   Responsibilities:
-   1. Initialise the application.
-   2. Manage questionnaire navigation.
-   3. Store the user's selections.
-   4. Display programme recommendations.
-   5. Handle manual ActiveSG availability confirmation.
+   Questionnaire flow:
+   1. Welcome
+   2. Select preferred venue
+   3. Choose Assessment or Group Exercise Class
 
-   Availability checking is manual because EasyFind
-   currently has no external availability data source.
+   Assessment:
+   - Body Composition Assessment
+   - STRENGTH 2 Assessment
+   - PERFORM 2 Assessment
+
+   Group Exercise Class:
+   - Are you a senior?
+       Yes -> CALM 1 / CALM 2
+       No  -> Build muscle or Cardio / HIIT
+
+   Availability:
+   - Manual ActiveSG availability confirmation
 ========================================================= */
 
 (() => {
@@ -40,6 +48,7 @@
         );
 
         return;
+
     }
 
 
@@ -103,7 +112,6 @@
 
         state.currentStep = "location";
 
-
         UI.renderLocation(
 
             Data.LOCATIONS,
@@ -133,7 +141,7 @@
 
                     }
 
-                    showSeniorQuestion();
+                    showInterestOptions();
 
                 },
 
@@ -152,58 +160,12 @@
 
 
     // =====================================================
-    // 6. QUESTION: ARE YOU A SENIOR?
-    // =====================================================
-
-    function showSeniorQuestion() {
-
-        state.currentStep = "senior";
-
-
-        UI.renderQuestion(
-
-            Data.QUESTIONS.senior,
-
-            {
-
-                answer(answer) {
-
-                    if (answer === true) {
-
-                        state.recommendation =
-                            Matcher.getSeniorRecommendation(true);
-
-                        showRecommendation();
-
-                        return;
-
-                    }
-
-
-                    showInterestOptions();
-
-                },
-
-
-                back: showLocation,
-
-                restart
-
-            }
-
-        );
-
-    }
-
-
-    // =====================================================
-    // 7. QUESTION: ASSESSMENT OR GROUP EXERCISE?
+    // 6. FIRST QUESTION: ASSESSMENT OR GROUP EXERCISE?
     // =====================================================
 
     function showInterestOptions() {
 
         state.currentStep = "interest";
-
 
         const options = [
 
@@ -214,7 +176,7 @@
                 title: "Assessment",
 
                 description:
-                    "I want to understand my body, strength or sports performance."
+                    "I want to understand my body composition, strength or sports performance."
 
             },
 
@@ -234,9 +196,9 @@
 
         UI.renderChoiceScreen(
 
-            Data.QUESTIONS.interest.question,
+            "What are you interested in?",
 
-            Data.QUESTIONS.interest.description,
+            "Choose whether you would like to attend an assessment or a group exercise class.",
 
             options,
 
@@ -248,18 +210,21 @@
 
                         showAssessmentOptions();
 
+                        return;
+
                     }
 
-                    else if (optionId === "groupClass") {
 
-                        showGroupOptions();
+                    if (optionId === "groupClass") {
+
+                        showSeniorQuestion();
 
                     }
 
                 },
 
 
-                back: showSeniorQuestion,
+                back: showLocation,
 
                 restart
 
@@ -271,13 +236,12 @@
 
 
     // =====================================================
-    // 8. ASSESSMENT OPTIONS
+    // 7. ASSESSMENT OPTIONS
     // =====================================================
 
     function showAssessmentOptions() {
 
         state.currentStep = "assessment";
-
 
         UI.renderChoiceScreen(
 
@@ -311,13 +275,60 @@
 
 
     // =====================================================
-    // 9. GROUP EXERCISE OPTIONS
+    // 8. GROUP EXERCISE: ARE YOU A SENIOR?
+    // =====================================================
+
+    function showSeniorQuestion() {
+
+        state.currentStep = "senior";
+
+        UI.renderQuestion(
+
+            Data.QUESTIONS.senior,
+
+            {
+
+                answer(answer) {
+
+                    // Senior users are recommended CALM.
+
+                    if (answer === true) {
+
+                        state.recommendation =
+                            Matcher.getSeniorRecommendation(true);
+
+                        showRecommendation();
+
+                        return;
+
+                    }
+
+
+                    // Non-senior users proceed to fitness goals.
+
+                    showGroupOptions();
+
+                },
+
+
+                back: showInterestOptions,
+
+                restart
+
+            }
+
+        );
+
+    }
+
+
+    // =====================================================
+    // 9. GROUP EXERCISE: FITNESS GOALS
     // =====================================================
 
     function showGroupOptions() {
 
         state.currentStep = "groupClass";
-
 
         UI.renderChoiceScreen(
 
@@ -339,7 +350,7 @@
                 },
 
 
-                back: showInterestOptions,
+                back: showSeniorQuestion,
 
                 restart
 
@@ -351,7 +362,7 @@
 
 
     // =====================================================
-    // 10. CHECK WHETHER MANUAL CONFIRMATION IS REQUIRED
+    // 10. CHECK WHETHER MANUAL AVAILABILITY IS REQUIRED
     // =====================================================
 
     function requiresManualAvailabilityCheck(recommendation) {
@@ -362,9 +373,7 @@
 
         }
 
-
         const programmes = recommendation.programmes || [];
-
 
         return programmes.some(programme =>
 
@@ -392,8 +401,7 @@
         }
 
 
-        // Strength group recommendations require
-        // manual availability confirmation.
+        // Strength group recommendations require manual checking.
 
         if (
             requiresManualAvailabilityCheck(
@@ -417,117 +425,12 @@
     // 12. MANUAL STRENGTH AVAILABILITY CHECK
     // =====================================================
 
+    function showStrengthAvailabilityCheck() {
 
-function showStrengthAvailabilityCheck() {
-
-    state.currentStep = "checkingAvailability";
-
-    const location = Data.LOCATIONS.find(
-        item => item.id === state.selectedLocation
-    );
-
-    if (!location) {
-        console.error("Selected location could not be found.");
-        showLocation();
-        return;
-    }
-
-    const searchUrl = Matcher.getSearchUrl(
-        state.recommendation,
-        state.selectedLocation
-    );
-
-    // Render manual availability confirmation screen.
-    UI.renderChoiceScreen(
-        "Check programme availability",
-        "Please check the ActiveSG listings for " +
-            location.name +
-            ". Are either of the recommended strength programmes available?",
-        [
-            {
-                id: "available",
-                title: "Yes, at least one is available",
-                description:
-                    "I found STRENGTH 1 or STRENGTH 2: FOUNDATION STRENGTH."
-            },
-            {
-                id: "none",
-                title: "Neither programme is available",
-                description:
-                    "I could not find either recommended strength programme."
-            }
-        ],
-        {
-            select(optionId) {
-
-                if (optionId === "available") {
-                    displayRecommendation();
-                    return;
-                }
-
-                if (optionId === "none") {
-                    showFullyBooked();
-                }
-            },
-
-            back: showGroupOptions,
-            restart
-        }
-    );
-
-    // Find application screen.
-    const screen = document.getElementById("screen");
-
-    if (!screen) {
-        console.error("Application screen could not be found.");
-        return;
-    }
-
-    // Create ActiveSG search button.
-    const searchButton = document.createElement("button");
-
-    searchButton.type = "button";
-    searchButton.className = "primary-button";
-    searchButton.textContent = "Open ActiveSG to check";
-
-    searchButton.addEventListener("click", () => {
-        window.open(
-            searchUrl,
-            "_blank",
-            "noopener,noreferrer"
-        );
-    });
-
-    // Insert button before the availability options.
-    const choiceContainer = screen.querySelector(
-        ".follow-up-options"
-    );
-
-    if (choiceContainer && choiceContainer.parentNode) {
-
-        choiceContainer.parentNode.insertBefore(
-            searchButton,
-            choiceContainer
-        );
-
-    } else {
-
-        screen.appendChild(searchButton);
-
-    }
-}
-
-
-    // =====================================================
-    // 13. DISPLAY RECOMMENDATION CARD
-    // =====================================================
-
-    function displayRecommendation() {
+        state.currentStep = "checkingAvailability";
 
         const location = Data.LOCATIONS.find(
-
             item => item.id === state.selectedLocation
-
         );
 
 
@@ -545,11 +448,164 @@ function showStrengthAvailabilityCheck() {
 
 
         const searchUrl = Matcher.getSearchUrl(
-
             state.recommendation,
-
             state.selectedLocation
+        );
 
+
+        UI.renderChoiceScreen(
+
+            "Check programme availability",
+
+            "Please check the ActiveSG listings for " +
+                location.name +
+                ". Are either of the recommended strength programmes available?",
+
+            [
+
+                {
+
+                    id: "available",
+
+                    title: "Yes, at least one is available",
+
+                    description:
+                        "I found STRENGTH 1 or STRENGTH 2: FOUNDATION STRENGTH."
+
+                },
+
+                {
+
+                    id: "none",
+
+                    title: "Neither programme is available",
+
+                    description:
+                        "I could not find either recommended strength programme."
+
+                }
+
+            ],
+
+            {
+
+                select(optionId) {
+
+                    if (optionId === "available") {
+
+                        displayRecommendation();
+
+                        return;
+
+                    }
+
+
+                    if (optionId === "none") {
+
+                        showFullyBooked();
+
+                    }
+
+                },
+
+
+                back: showGroupOptions,
+
+                restart
+
+            }
+
+        );
+
+
+        // Create ActiveSG search button.
+
+        const screen = document.getElementById("screen");
+
+        if (!screen) {
+
+            console.error(
+                "Application screen could not be found."
+            );
+
+            return;
+
+        }
+
+
+        const searchButton = document.createElement("button");
+
+        searchButton.type = "button";
+
+        searchButton.className = "primary-button";
+
+        searchButton.textContent = "Open ActiveSG to check";
+
+
+        searchButton.addEventListener("click", () => {
+
+            window.open(
+                searchUrl,
+                "_blank",
+                "noopener,noreferrer"
+            );
+
+        });
+
+
+        // Safely insert button before the options.
+
+        const choiceContainer = screen.querySelector(
+            ".follow-up-options"
+        );
+
+
+        if (
+            choiceContainer &&
+            choiceContainer.parentNode
+        ) {
+
+            choiceContainer.parentNode.insertBefore(
+                searchButton,
+                choiceContainer
+            );
+
+        } else {
+
+            screen.appendChild(searchButton);
+
+        }
+
+    }
+
+
+    // =====================================================
+    // 13. DISPLAY RECOMMENDATION CARD
+    // =====================================================
+
+    function displayRecommendation() {
+
+        const location = Data.LOCATIONS.find(
+            item => item.id === state.selectedLocation
+        );
+
+
+        if (!location) {
+
+            console.error(
+                "Selected location could not be found."
+            );
+
+            showLocation();
+
+            return;
+
+        }
+
+
+        const searchUrl = Matcher.getSearchUrl(
+            state.recommendation,
+            state.selectedLocation
         );
 
 
@@ -569,13 +625,9 @@ function showStrengthAvailabilityCheck() {
                 openSearch(url) {
 
                     window.open(
-
                         url,
-
                         "_blank",
-
                         "noopener,noreferrer"
-
                     );
 
                 },
@@ -598,11 +650,8 @@ function showStrengthAvailabilityCheck() {
 
         state.currentStep = "fullyBooked";
 
-
         const location = Data.LOCATIONS.find(
-
             item => item.id === state.selectedLocation
-
         );
 
 
@@ -630,29 +679,22 @@ function showStrengthAvailabilityCheck() {
 
         UI.renderFullyBooked(
 
-           programmeName + " at " + locationName,
+            programmeName + " at " + locationName,
 
             {
 
                 openSearch() {
 
                     const searchUrl = Matcher.getSearchUrl(
-
                         state.recommendation,
-
                         state.selectedLocation
-
                     );
 
 
                     window.open(
-
                         searchUrl,
-
                         "_blank",
-
                         "noopener,noreferrer"
-
                     );
 
                 },
@@ -675,7 +717,6 @@ function showStrengthAvailabilityCheck() {
 
         state.currentStep = "noRecommendation";
 
-
         UI.renderNoRecommendation(
 
             {
@@ -683,13 +724,9 @@ function showStrengthAvailabilityCheck() {
                 openSearch() {
 
                     window.open(
-
                         Data.CONFIG.ACTIVESG_BASE_URL,
-
                         "_blank",
-
                         "noopener,noreferrer"
-
                     );
 
                 },
@@ -722,18 +759,12 @@ function showStrengthAvailabilityCheck() {
     if (document.readyState === "loading") {
 
         document.addEventListener(
-
             "DOMContentLoaded",
-
             initialise,
-
             { once: true }
-
         );
 
-    }
-
-    else {
+    } else {
 
         initialise();
 
@@ -741,4 +772,3 @@ function showStrengthAvailabilityCheck() {
 
 
 })();
-
