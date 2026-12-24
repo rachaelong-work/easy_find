@@ -15,11 +15,12 @@
 
    Group Exercise Class:
    - Are you a senior?
-       Yes -> CALM 1 / CALM 2
+       Yes -> CALM 1.0 / CALM 2.0
        No  -> Build muscle or Cardio / HIIT
 
-   Availability:
-   - Manual ActiveSG availability confirmation
+   Recommendations:
+   - Display recommendation directly.
+   - No additional strength availability page.
 ========================================================= */
 
 (() => {
@@ -362,32 +363,7 @@
 
 
     // =====================================================
-    // 10. CHECK WHETHER MANUAL AVAILABILITY IS REQUIRED
-    // =====================================================
-
-    function requiresManualAvailabilityCheck(recommendation) {
-
-        if (!recommendation) {
-
-            return false;
-
-        }
-
-        const programmes = recommendation.programmes || [];
-
-        return programmes.some(programme =>
-
-            /strength\s*1|strength\s*2.*foundation/i.test(
-                programme
-            )
-
-        );
-
-    }
-
-
-    // =====================================================
-    // 11. DISPLAY RECOMMENDATION
+    // 10. DISPLAY RECOMMENDATION
     // =====================================================
 
     function showRecommendation() {
@@ -400,187 +376,13 @@
 
         }
 
-
-        // Strength group recommendations require manual checking.
-
-        if (
-            requiresManualAvailabilityCheck(
-                state.recommendation
-            )
-        ) {
-
-            showStrengthAvailabilityCheck();
-
-            return;
-
-        }
-
-
         displayRecommendation();
 
     }
 
 
     // =====================================================
-    // 12. MANUAL STRENGTH AVAILABILITY CHECK
-    // =====================================================
-
-    function showStrengthAvailabilityCheck() {
-
-        state.currentStep = "checkingAvailability";
-
-        const location = Data.LOCATIONS.find(
-            item => item.id === state.selectedLocation
-        );
-
-
-        if (!location) {
-
-            console.error(
-                "Selected location could not be found."
-            );
-
-            showLocation();
-
-            return;
-
-        }
-
-
-        const searchUrl = Matcher.getSearchUrl(
-            state.recommendation,
-            state.selectedLocation
-        );
-
-
-        UI.renderChoiceScreen(
-
-            "Check programme availability",
-
-            "Please check the ActiveSG listings for " +
-                location.name +
-                ". Are either of the recommended strength programmes available?",
-
-            [
-
-                {
-
-                    id: "available",
-
-                    title: "Yes, at least one is available",
-
-                    description:
-                        "I found STRENGTH 1 or STRENGTH 2: FOUNDATION STRENGTH."
-
-                },
-
-                {
-
-                    id: "none",
-
-                    title: "Neither programme is available",
-
-                    description:
-                        "I could not find either recommended strength programme."
-
-                }
-
-            ],
-
-            {
-
-                select(optionId) {
-
-                    if (optionId === "available") {
-
-                        displayRecommendation();
-
-                        return;
-
-                    }
-
-
-                    if (optionId === "none") {
-
-                        showFullyBooked();
-
-                    }
-
-                },
-
-
-                back: showGroupOptions,
-
-                restart
-
-            }
-
-        );
-
-
-        // Create ActiveSG search button.
-
-        const screen = document.getElementById("screen");
-
-        if (!screen) {
-
-            console.error(
-                "Application screen could not be found."
-            );
-
-            return;
-
-        }
-
-
-        const searchButton = document.createElement("button");
-
-        searchButton.type = "button";
-
-        searchButton.className = "primary-button";
-
-        searchButton.textContent = "Open ActiveSG to check";
-
-
-        searchButton.addEventListener("click", () => {
-
-            window.open(
-                searchUrl,
-                "_blank",
-                "noopener,noreferrer"
-            );
-
-        });
-
-
-        // Safely insert button before the options.
-
-        const choiceContainer = screen.querySelector(
-            ".follow-up-options"
-        );
-
-
-        if (
-            choiceContainer &&
-            choiceContainer.parentNode
-        ) {
-
-            choiceContainer.parentNode.insertBefore(
-                searchButton,
-                choiceContainer
-            );
-
-        } else {
-
-            screen.appendChild(searchButton);
-
-        }
-
-    }
-
-
-    // =====================================================
-    // 13. DISPLAY RECOMMENDATION CARD
+    // 11. DISPLAY RECOMMENDATION CARD
     // =====================================================
 
     function displayRecommendation() {
@@ -643,74 +445,7 @@
 
 
     // =====================================================
-    // 14. RECOMMENDED PROGRAMMES UNAVAILABLE
-    // =====================================================
-
-    function showFullyBooked() {
-
-        state.currentStep = "fullyBooked";
-
-        const location = Data.LOCATIONS.find(
-            item => item.id === state.selectedLocation
-        );
-
-
-        const locationName = location
-            ? location.name
-            : "your selected venue";
-
-
-        const programmeName =
-            "STRENGTH 1 and STRENGTH 2: FOUNDATION STRENGTH";
-
-
-        if (
-            typeof UI.renderFullyBooked !== "function"
-        ) {
-
-            console.error(
-                "renderFullyBooked() is missing from ui-renderer.js."
-            );
-
-            return;
-
-        }
-
-
-        UI.renderFullyBooked(
-
-            programmeName + " at " + locationName,
-
-            {
-
-                openSearch() {
-
-                    const searchUrl = Matcher.getSearchUrl(
-                        state.recommendation,
-                        state.selectedLocation
-                    );
-
-
-                    window.open(
-                        searchUrl,
-                        "_blank",
-                        "noopener,noreferrer"
-                    );
-
-                },
-
-
-                restart
-
-            }
-
-        );
-
-    }
-
-
-    // =====================================================
-    // 15. NO RECOMMENDATION SCREEN
+    // 12. NO RECOMMENDATION SCREEN
     // =====================================================
 
     function showNoRecommendation() {
@@ -742,7 +477,7 @@
 
 
     // =====================================================
-    // 16. INITIALISE APPLICATION
+    // 13. INITIALISE APPLICATION
     // =====================================================
 
     function initialise() {
