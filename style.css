@@ -1487,3 +1487,26 @@ input:focus-visible {
 .fully-booked-screen .availability-note {
     margin-bottom: 28px;
 }
+
+/* YES / NO BUTTONS - MATCHED SIZE */
+
+.answer-buttons {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.answer-buttons button {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 90px;
+    min-height: 90px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 800;
+    box-sizing: border-box;
+}
