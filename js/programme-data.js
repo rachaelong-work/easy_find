@@ -26,7 +26,7 @@ window.EasyFindData = (() => {
         CALM: {
             id: "CALM",
             title: "CALM",
-            programmes: ["CALM 1", "CALM 2"],
+            programmes: ["CALM 1.0", "CALM 2.0"],
             description:
                 "Explore exercise programmes designed to support seniors in maintaining their fitness, mobility and overall well-being.",
             keywords: "calm"
@@ -43,7 +43,7 @@ window.EasyFindData = (() => {
 
         STRENGTH_2_ASSESSMENT: {
             id: "STRENGTH_2_ASSESSMENT",
-            title: "STRENGTH 2 Assessment",
+            title: "STRENGTH 2.0 Assessment",
             programmes: ["STRENGTH 2 Assessment"],
             description:
                 "Learn more about your strength and mobility through a physical assessment.",
@@ -52,7 +52,7 @@ window.EasyFindData = (() => {
 
         PERFORM_2_ASSESSMENT: {
             id: "PERFORM_2_ASSESSMENT",
-            title: "PERFORM 2 Assessment",
+            title: "PERFORM 2.0 Assessment",
             programmes: ["PERFORM 2 Assessment"],
             description:
                 "Learn more about your sports performance and physical capabilities.",
@@ -64,8 +64,8 @@ STRENGTH_CLASSES: {
     id: "STRENGTH_CLASSES",
     title: "Strength Training Classes",
     programmes: [
-        "STRENGTH 1",
-        "STRENGTH 2: FOUNDATION STRENGTH"
+        "STRENGTH 1.0",
+        "STRENGTH 2.0: FOUNDATION STRENGTH"
     ],
     description:
         "Build muscle and improve your strength through structured group exercise classes.",
@@ -74,10 +74,10 @@ STRENGTH_CLASSES: {
 
         PERFORM_CLASSES: {
             id: "PERFORM_CLASSES",
-            title: "High-Intensity Interval Training",
+            title: "High Performance Training",
             programmes: [
-                "PERFORM 1",
-                "PERFORM 2"
+                "PERFORM 1.0",
+                "PERFORM 2.0"
             ],
             description:
                 "Challenge yourself with high-intensity interval training and improve your fitness through structured group exercise classes.",
@@ -88,7 +88,7 @@ STRENGTH_CLASSES: {
     // Main questionnaire
     const QUESTIONS = {
         senior: {
-            question: "Are you a senior?",
+            question: "Are you a senior and new to exercise? (>60 years old)",
             description:
                 "Find exercise programmes that support your fitness journey."
         },
