@@ -506,7 +506,7 @@ container.appendChild(
         // Search ActiveSG
         container.appendChild(
             createButton(
-                "Search ActiveSG programmes",
+                "Press Here to ActiveSG website for Booking",
                 () => actions.openSearch(searchUrl),
                 "primary-button"
             )
