@@ -28,7 +28,7 @@ window.EasyFindData = (() => {
             title: "Combat Age-Related Loss of Muscle (CALM)",
             programmes: ["CALM 1.0", "CALM 2.0"],
             description:
-                "Explore exercise programmes designed to support seniors in maintaining their fitness, mobility and overall well-being.",
+                "Coach-guided, functional strength training programmes designed to help you maintain independence, mobility, and confidence as you age.",
             keywords: "calm"
         },
 
@@ -37,7 +37,7 @@ window.EasyFindData = (() => {
             title: "Body Composition Assessment",
             programmes: ["Body Composition Assessment"],
             description:
-                "Understand your body composition and learn more about your health and fitness baseline.",
+                "This 15-minute Active Health session provides a body composition assessment that measures, lean muscle mass, and body fat percentage.",
             keywords: "body composition"
         },
 
@@ -68,7 +68,7 @@ STRENGTH_CLASSES: {
         "STRENGTH 2.0: FOUNDATION STRENGTH"
     ],
     description:
-        "Build muscle and improve your strength through structured group exercise classes.",
+        "Coach-guided, progressive strength training designed to improve movement quality, build strength safely, and support all fitness levels",
     keywords: "strength"
 },
 
@@ -80,7 +80,7 @@ STRENGTH_CLASSES: {
                 "PERFORM 2.0"
             ],
             description:
-                "Challenge yourself with high-intensity interval training and improve your fitness through structured group exercise classes.",
+                "Coach-guided, structured performance training designed strength, power, and endurance for physically active individuals.",
             keywords: "perform"
         }
     };
@@ -106,21 +106,23 @@ STRENGTH_CLASSES: {
             id: "bodyComposition",
             title: "Body Composition Assessment",
             description:
-                "Understand your body composition and health baseline.",
+                "This 15-minute Active Health session provides a body composition assessment that measures, lean muscle 
+               mass, and body fat percentage. Suitable for individuals aged 18 and above looking to optimise 
+       strength, fitness, and well-being. Please note that this is not an individual consultation session.",
             recommendation: "BODY_COMPOSITION"
         },
         {
             id: "strengthAssessment",
             title: "Strength and Mobility",
             description:
-                "Learn more about your strength and mobility.",
+                "A 1-hour Active Health assessment that helps participants understand their baseline health and fitness metrics, with health coaching support to set personalised goals for strength, mobility, and functional improvement.",
             recommendation: "STRENGTH_2_ASSESSMENT"
         },
         {
             id: "performanceAssessment",
             title: "Sports Performance",
             description:
-                "Find out more about your sports performance.",
+                "This 1-hour session assesses baseline health and fitness across areas such as body composition, agility, muscular strength, and power to help participants understand their starting point and set personalised performance goals.",
             recommendation: "PERFORM_2_ASSESSMENT"
         }
     ];
