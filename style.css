@@ -1291,9 +1291,11 @@ input:focus-visible {
 }
 
 .availability-note {
-    margin: 20px 0;
-    color: var(--text-secondary, #666);
-    line-height: 1.6;
+    margin: 24px 0;
+    color: #24272e;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.7;
 }
 
 .text-button {
