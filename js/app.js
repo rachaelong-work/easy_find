@@ -185,7 +185,7 @@
 
                 id: "groupClass",
 
-                title: "Group exercise class",
+                title: "Group Exercise Class",
 
                 description:
                     "I want to participate in a structured group workout."
