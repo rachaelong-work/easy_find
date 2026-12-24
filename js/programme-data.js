@@ -62,7 +62,7 @@ window.EasyFindData = (() => {
       
 STRENGTH_CLASSES: {
     id: "STRENGTH_CLASSES",
-    title: "Strength Training Classes",
+    title: "Strength Series",
     programmes: [
         "STRENGTH 1.0",
         "STRENGTH 2.0: FOUNDATION STRENGTH"
@@ -74,7 +74,7 @@ STRENGTH_CLASSES: {
 
         PERFORM_CLASSES: {
             id: "PERFORM_CLASSES",
-            title: "PERFORM",
+            title: "PERFORM Series",
             programmes: [
                 "PERFORM 1.0",
                 "PERFORM 2.0"
