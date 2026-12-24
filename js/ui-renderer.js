@@ -499,7 +499,7 @@ container.appendChild(
     createElement(
         "p",
         "availability-note",
-        "Only programs that are still available for registrations will be shown. Programs that are already full and/or unavailable for registrations will not be shown."
+        "Only programs that are still available for registrations will be shown."
     )
 );
 
