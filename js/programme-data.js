@@ -25,7 +25,7 @@ window.EasyFindData = (() => {
 
         CALM: {
             id: "CALM",
-            title: "CALM",
+            title: "Combat Age-Related Loss of Muscle (CALM)",
             programmes: ["CALM 1.0", "CALM 2.0"],
             description:
                 "Explore exercise programmes designed to support seniors in maintaining their fitness, mobility and overall well-being.",
@@ -74,7 +74,7 @@ STRENGTH_CLASSES: {
 
         PERFORM_CLASSES: {
             id: "PERFORM_CLASSES",
-            title: "High Performance Training",
+            title: "PERFORM",
             programmes: [
                 "PERFORM 1.0",
                 "PERFORM 2.0"
