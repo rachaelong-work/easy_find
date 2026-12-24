@@ -493,14 +493,15 @@ window.EasyFindUI = (() => {
 
         container.appendChild(card);
 
-        // Availability information
-        container.appendChild(
-            createElement(
-                "p",
-                "availability-note",
-                "Check the official ActiveSG listing for available sessions, schedules, fees and registration details. Availability must be confirmed on ActiveSG."
-            )
-        );
+
+       // Availability information
+container.appendChild(
+    createElement(
+        "p",
+        "availability-note",
+        "Only programs that are still available for registrations will be shown. Programs that are already full and/or unavailable for registrations will not be shown."
+    )
+);
 
         // Search ActiveSG
         container.appendChild(
