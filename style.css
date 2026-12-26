@@ -1229,15 +1229,7 @@ input:focus-visible {
     line-height: 1.7;
 }
 
-.answer-buttons {
-    display: flex;
-    gap: 14px;
-    margin: 30px 0 20px;
-}
 
-.answer-buttons button {
-    flex: 1;
-}
 
 .choice-card {
     display: flex;
@@ -1488,25 +1480,61 @@ input:focus-visible {
     margin-bottom: 28px;
 }
 
-/* YES / NO BUTTONS - MATCHED SIZE */
+/* =========================================
+   YES / NO BUTTONS - RESPONSIVE SIZING
+========================================= */
 
+/* Desktop and tablet */
 .answer-buttons {
-    display: flex;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
     align-items: stretch;
-    gap: 14px;
 }
 
 .answer-buttons button {
-    flex: 1 1 0;
-    width: 0;
-    min-width: 0;
-    height: 90px;
-    min-height: 90px;
-    padding: 20px;
     display: flex;
+    width: 100% !important;
+    min-width: 0;
+    height: 90px !important;
+    min-height: 90px !important;
+    margin: 0;
+    padding: 20px;
+
     align-items: center;
     justify-content: center;
+
+    box-sizing: border-box;
     font-size: 1.4rem;
     font-weight: 800;
-    box-sizing: border-box;
 }
+
+/* Mobile phones */
+@media (max-width: 600px) {
+
+    .answer-buttons {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        width: 100%;
+        margin: 30px 0;
+    }
+
+    .answer-buttons button {
+        display: flex;
+        width: 100% !important;
+        height: 76px !important;
+        min-height: 76px !important;
+        flex: none !important;
+        margin: 0;
+        padding: 18px;
+
+        font-size: 1.35rem;
+        font-weight: 800;
+        border-radius: 14px;
+    }
+
+}
+
